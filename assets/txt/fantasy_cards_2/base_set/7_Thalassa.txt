@@ -28,13 +28,12 @@ Pillage: 3p [Thalassa, Tactic, Warfare] [When played, either:#Assault 2 and add 
 Foundry: 3p [Thalassa, Emplacement, Land] [Engine.; Tap to either:#Spawn fire_mana.#Expend fire_mana fire_mana to create and play a "Steel Cuirass" token.] []
 Nithing Pole: 3p [Thalassa, Emplacement, Spell] [Engine.; Tap to either:#Gain 1 counter.#Remove X counters to assault X and destroy this card.; Maximum counters: 6.] [Curse you!]
 
-Treasure Galleon: 2/4p [Thalassa, Ship] [Plunder 6.] [Don't put all your gold on one ship.]
+Treasure Galleon: 3/4p [Thalassa, Ship] [Plunder 5.] [Don't put all your gold on one ship.]
 Kraken: 4/4p [Thalassa, Monster] [Tall.; When played, devour an allied Ship.; Tap to remove X counters and assault X.] [Now would be a good time to start screaming.]
 Howitzer: 1a 4p [Thalassa, Equipment, Weapon, Cannon] [Tap to assault 2.; If equipped to a Ship of X power, increase the assault by X.] [The biggest gun usually wins.]
 
 Moby Dick: 2/4p [Thalassa, Beast, Rare] [Tall.; Tap to devour an allied Ship.; When discarded, summon self.] [Thar she blows!]
 Yarn-Spinner Calhoun: 6/4p [Thalassa, Human, Pirate, Rare] [When played, draw a card and discard a card.; Instead of drawing the top card from your deck, you may expend X water_mana to draw from the top 2X cards instead.; Afterward, return the remaining cards to your deck and shuffle.] [Lemme tell ya a tale...]
-Davy Jones: 10/4p [Thalassa, Undead, Pirate, Rare] [This card starts in your graveyard.] [Life is cruel. Why should the afterlife be any different?]
 Gungnir: 4p [Thalassa, Equipment, Weapon, Rare] [When played, assault 4.; If equipped to Odin, untap him and assassinate 4 instead.] [Crafted by the wise dwarf Dvalinn, it never misses.]
 Shipyard: 4p [Thalassa, Emplacement, Land, Rare] [Engine.; Tap to either:#Spawn water_mana.#Expend 4 water_mana to Play a Common Ship from hand, then draw a card.] []
 
@@ -42,6 +41,7 @@ Captain Flint: 1/5p [Thalassa, Human, Pirate, Rare] [When played, play a Warfare
 Captain Fribley: 2a 2/5p [Thalassa, Human, Pirate, Rare] [Tap and expend X fire_mana to assault 2X.] [A good captain goes down wit' his ship. But I ain't a good captain, har har!]
 Fenrir: 3/5p [Thalassa, Beast, Rare] [Engine.; Tap to assault 1.; Increase the assault by 1 for each allied "Pack Wolf" or "Alpha Wolf" card.] [Prophesied to kill Odin and eat the world.]
 Billy Bones: 5/5p [Thalassa, Human, Pirate, Rare] [When played, you may expend X water_mana to discard X cards from your hand, then draw X cards.] [Fifteen men on the dead man's chest]
+Davy Jones: 10/5p [Thalassa, Undead, Pirate, Rare] [This card starts in your graveyard.] [Life is cruel. Why should the afterlife be any different?]
 #Abordage: 5p [Thalassa, Tactic, Warfare, Rare] [When played, destroy an allied unit of X power, then seize an enemy unit of X or less power.] [Don't you think you're going a bit overboard?]
 The White Cliffs: 5p [Thalassa, Emplacement, Location, Legendary] [When played, become stalwart and play a Cannon from your deck.; Tap to give haste to an allied Cannon.] [There'll be bluebirds over...]
 
@@ -50,14 +50,14 @@ Jormungandir: 2a 5/6p [Thalassa, Monster, Rare] [Tall.; Tap and expend X water_m
 Odin: 5/6p [Thalassa, Celestial, Rare] [When played, discard a card from your deck.; Tap to repeat the "when played" ability.; When you pass, you need not shuffle your deck before drawing cards.] [There's only one 'i' in wisdom.]
 Mjolnir: 2a 6p [Thalassa, Equipment, Weapon, Rare] [When played, assault 5.; If equipped to "Thor", assault 10 instead.] [You are not worthy.]
 Big Bertha: 2a 6p [Thalassa, Equipment, Weapon, Cannon, Legendary] [When played, if equipped to a Legendary Ship, gain haste.; Tap to either:#Assault 6.; #Destroy an enemy emplacement.] [It would be silly if they called it "Little Bertha"]
+Keel-Haul: 6p [Thalassa, Tactic, Warfare, Rare] [When played, destroy an allied Human of X power and spawn X water_mana.; Afterward, play a Common or Rare Pirate from your graveyard and give it doomed.] [Welcome to the crew!]
+Davy Jones' Locker: 6p [Thalassa, Emplacement, Legendary] [When played, draw a card and discard a card.; Whenever you discard a unit, spawn fire_mana fire_mana.; Whenever you devour a unit, spawn water_mana water_mana.] [Sleep with the fishes.]
 
-Tyr: 2/7p [Thalassa, Celestial, Warrior, Rare] [When played, assault an enemy by Tyr's power.; Tyr's power increases by 1 at the start of the second and third round, wherever he is.] [The greatest warrior must master peace as well as war.]
+Tyr: 4/7p [Thalassa, Celestial, Warrior, Rare] [When played, either:#In round 1, lock an enemy unit.#In round 2, assault 2.#In round 3, assault 3.] [The greatest warrior must master peace as well as war.]
 Terror o' the Seas: 3/7p [Thalassa, Ship, Rare] [When played, become immune.; Whenever you discard a Cannon, equip it here instead.; Plunder 2.] [Ya can never have too many guns...]
-Davy Jones' Locker: 7p [Thalassa, Emplacement, Legendary] [When played, draw a card and discard a card.; Whenever you discard a unit, spawn fire_mana fire_mana.; Whenever you devour a unit, spawn water_mana water_mana.] [Sleep with the fishes.]
-Keel-Haul: 7p [Thalassa, Tactic, Warfare, Rare] [When played, destroy an allied Human of X power and spawn X water_mana.; Afterwards, play a Common or Rare Pirate from your graveyard and give it doomed.] [Welcome to the crew!]
 
 Long John Silver: 2/8p [Thalassa, Human, Pirate, Legendary] [When played, banish a unit from your graveyard of X power, then assault X.] [I'm cap'n here because I'm the best man by a long sea-mile.]
-Heimdall: 2a 5/8p [Thalassa, Celestial, Warrior, Legendary] [Tap and expend X water_mana to move a unit of 2X provisions or fewer from your graveyard to your hand, then discard a card.] [I see the end of all things!]
+Heimdall: 7/8p [Thalassa, Celestial, Warrior, Legendary] [Tap and expend X water_mana to move a unit of 2X provisions or fewer from your graveyard to your hand, then discard a card.] [I see the end of all things!]
 Blackbeard: 7/8p [Thalassa, Human, Pirate, Rare] [Tap to assault 7 and destroy self.] [He died standing up.]
 Baldr: 10/8p [Thalassa, Celestial, Warrior, Rare] [When an adjacent unit is destroyed, poison self.] [Surely mistletoe is harmless...]
 
@@ -66,7 +66,7 @@ The Flying Dutchman: 4/9p [Thalassa, Ship, Legendary] [When played, become invis
 Rock of Gibraltar: 9p [Thalassa, Emplacement, Location, Legendary] [When played, become stalwart.; Whenever an adjacent Ship is destroyed, you may remove a counter to double its plunder value.; Initial counters: 4. Max counters: 4.] [Rock solid.]
 Broadside: 9p [Thalassa, Tactic, Warfare, Legendary] [Echo.; When played, assault 4.;Increase the assault by 1 for each allied Cannon.; Overkill X: Play one of the top X cards from your deck, then return the remaining cards to your deck and shuffle.] [Full speed ahead!]
 
-Lower the Boom: 10p [Thalassa, Tactic, Warfare, Legendary] [When played, assault 5.;Increase the assault by 1 for each allied Cannon.; Overkill X: Play a unit from your graveyard of X or fewer provisions and give it doomed.] [Did somebody say boom?]
+Lower the Boom: 10p [Thalassa, Tactic, Warfare, Legendary] [When played, assault 5.;Increase the assault by 1 for each allied Cannon.; Overkill X: Play a unit from your graveyard of 2X or fewer provisions and give it doomed.] [Did somebody say boom?]
 Thor: 4/10p [Thalassa, Celestial, Warrior, Legendary] [Tall.; When played, become stalwart.; Maximum counters: 4.] [Behold, the mightiest of the gods!]
 
 Queen Anne's Revenge: 2a 5/11p [Thalassa, Ship, Legendary] [Tap and expend X fire_mana to untap X equipped Cannon cards.; Plunder 2.] [Shiver me timbers!]

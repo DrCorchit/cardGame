@@ -35,7 +35,7 @@ Giant Turtle: 6/5p [Beast, Rare] [When played, roll an additional mana die and a
 #Ancient Vampire: 7/5p [Vampire, Rare] [When played, lose 1 point for each light_mana among common or allied mana dice.] [For some, the emo phase lasts a bit longer than others.]
 Necromancy: 5p [Tactic, Spell, Rare] [When played, play a Common unit from your graveyard.] [The four stages of grief: denial, anger, despair... necromancy?]
 Bolases: 5p [Equipment, Weapon, Rare] [When played, lock two units.; Tap to assault all locked units by 2.] [Feeling a little tied up at the moment?]
-Dragonslayer Lance: 5p [Equipment, Weapon, Rare] [When played, assault 4.; If the assault target is Legendary, assault 6 instead.] [A deadly weapon for a deadly foe!]
+Dragonslayer Lance: 5p [Equipment, Weapon, Rare] [When played, assault 4.; If the assault targ et is Legendary, assault 6 instead.] [A deadly weapon for a deadly foe!]
 Pyromaniaxe: 5p [Equipment, Weapon, Rare] [This weapon cannot be equipped to units with 4 or less power.; When played, assault 6.] [Cuts like a hot knife through butter.]
 
 Lady in Waiting: 1/6p [Human, Rare] [When you pass, gain 8 points if this unit is protected.] [My hero!]
@@ -48,9 +48,9 @@ Royal Guard: 2a 4/7p [Human, Knight, Legendary] [When played, become a protector
 Royal Decree: 7p [Tactic, Rare] [When played, play a unit from your deck.] [So let it be written...]
 Skeleton Key: 7p [Tactic, Legendary] [When played, purify an enemy unit.; Afterward, draw a card and play a card.] [Life is an open door.]
 
-Caelo, Teenage Necromancer: 1/8p [Human, Mage, Legendary] [Haste.; Tap to play a Common unit from your graveyard.; If haste was not used, you may play a Rare unit instead.] [It's not just a phase, mom.]
+Caelo, Teenage Necromancer: 2/8p [Human, Mage, Legendary] [Haste.; Tap to play a Common unit from your graveyard.; If haste was not used, you may play a Rare unit instead.] [It's not just a phase, mom.]
 Blade Dancer: 2/8p [Human, Warrior, Rare] [When played, become immune.; Whenever a Weapon is equipped, assault 1.; Tap to assault 1 for every equipped Weapon.] [A whirlwind of steel.]
-Yorsig, Moomsh Monk: 5/8p [Human, Legendary] [When played, if your opponent has not passed and their hand is not full, draw any card from your deck while your opponent draws the top card from their deck.] [Make me one with everything.]
+Yorsig, Moomsh Monk: 6/8p [Human, Legendary] [When played, if your opponent has not passed and their hand is not full, draw any card from your deck while your opponent draws the top card from their deck.] [Make me one with everything.]
 Blistering Heatwave: 8p [Tactic, Nature, Legendary] [When played, banish a unit or emplacement.] [Just when you think it can't get any hotter...]
 
 Battering Ram: 1a 1/9p [Machine, Legendary] [When played, either:#Assault 2.#Destroy an enemy equipment.#Destroy a Common enemy emplacement.; Tap to repeat the "when played" ability.] [Knock knock.]
