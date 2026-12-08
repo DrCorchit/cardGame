@@ -39,8 +39,8 @@ open class HtmlFile(
     }
 
     fun addSubsection(title: String, link: String = title.normalize()): HtmlFile {
-        val index = subsections.size + 1
-        subsections.add(FileSubsection(this, title, link, index.toString()))
+        //val index = subsections.size + 1
+        subsections.add(FileSubsection(this, title, link))
         return this
     }
 

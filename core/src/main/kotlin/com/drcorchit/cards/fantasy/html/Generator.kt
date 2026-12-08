@@ -39,7 +39,14 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
         }
 
     val filesMap by lazy {
-        mapOf("index" to Index, "rules" to Rules, "lore" to LoreToC, "db" to DatabaseToC, "faqs" to FAQs)
+        mapOf(
+            "index" to Index,
+            "rules" to Rules,
+            "glossary" to Glossary,
+            "lore" to LoreToC,
+            "db" to DatabaseToC,
+            "faqs" to FAQs
+        )
     }
 
     override fun getProperty(property: String): Any? {
@@ -50,6 +57,7 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
                     return strings[property]
                 }
             }
+
             "factions" -> City.Companion
             "leaders" -> Leader.Companion
 
@@ -82,7 +90,7 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
     val factionLoreEntries by lazy {
         factions.map {
             val title = "A Thousand Years of ${it.name}"
-            val inputOutputFile ="lore/factions/${it.name.normalize()}.html"
+            val inputOutputFile = "lore/factions/${it.name.normalize()}.html"
             HtmlFile(title, inputOutputFile)
         }
     }
@@ -169,6 +177,13 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
             .appendBody()
             .append(returnToIndex)
             .save(File(Server.serviceDir, "rules.html"))
+
+        Glossary.appendHeader()
+            .appendTitle("h1")
+            .append(returnToIndex)
+            .appendBody()
+            .append(returnToIndex)
+            .save(File(Server.serviceDir, "glossary.html"))
 
         LoreToC.appendHeader()
             .appendElement("h1", "Wizard Wars")

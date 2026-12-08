@@ -6,7 +6,7 @@ abstract class Subsection(val parent: HtmlFile, val title: String, val link: Str
 
 	fun linkTo(value: String = title): HtmlObject {
 		return HtmlObject("a")
-			.withAttribute("href", "${parent.outputRelativePath}#$link")
+			.withAttribute("href", "${parent.outputRelativePath}.html#$link")
 			.withContent(value)
 	}
 
@@ -17,8 +17,8 @@ abstract class Subsection(val parent: HtmlFile, val title: String, val link: Str
 	}
 }
 
-class FileSubsection(parent: HtmlFile, title: String, link: String, val prefix: String): Subsection(parent, title, link) {
+class FileSubsection(parent: HtmlFile, title: String, link: String): Subsection(parent, title, link) {
 	override fun render(): String {
-		return File(parent.inputFile, "${prefix}_$link.html").readText()
+		return File(parent.inputFile, "$link.html").readText()
 	}
 }
