@@ -2,6 +2,7 @@ package com.drcorchit.cards.fantasy.html
 
 import com.drcorchit.cards.fantasy.City
 import com.drcorchit.cards.fantasy.City.Companion.cities
+import com.drcorchit.cards.fantasy.FantasyCards
 import com.drcorchit.cards.fantasy.Leader
 import com.drcorchit.cards.fantasy.Leader.Companion.leaders
 import com.drcorchit.cards.utils.html.*
@@ -60,6 +61,7 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
 
             "factions" -> City.Companion
             "leaders" -> Leader.Companion
+            "cards" -> FantasyCards.Companion
 
             "files" -> object : HasProperties {
                 override fun getProperty(property: String): Any? {
@@ -98,7 +100,7 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
     val loreList by lazy { leaderLoreEntries + factionLoreEntries }
 
     val dbList by lazy {
-        City.cities.values.map { CardDatabase(it) }
+        cities.values.map { CardDatabase(it) }
     }
 
     fun copyFolder(src: File, dest: File) {
@@ -199,8 +201,6 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
             .appendBody()
             .save()
 
-
-
         FAQs.appendHeader()
             .appendTitle("h1")
             .append(returnToIndex)
@@ -210,6 +210,7 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
 
         for (i in dbList.indices) makeCardDatabase(i)
         for (i in loreList.indices) makeLoreEntry(i)
+        FantasyCards.cardDict.values.forEach { it.save() }
     }
 
     override fun toString(): String {

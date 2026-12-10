@@ -1,14 +1,14 @@
-Alice the Wonder: 1/13p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, spawn 6 mana of any colors.] [Any color you like. (Especially green.)]
+Alice the Wonder: 2/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, spawn 6 mana of any colors.] [Any color you like. (Especially green.)]
 
-Anzia the Yeek: 4/13p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, purify a card.; Tap to lock a card.] [The rumors about her are mostly true, I'm afraid.]
+Anzia the Yeek: 4/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, purify a card.; Tap to lock a card.] [The rumors about her are mostly true, I'm afraid.]
 
 Bertcalf the Tall: 8/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, become invisible.] [He's afraid of his own shadow. With good reason.]
 
-Lutis the Mad: 1/13p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, assault 5.; Overkill 1: Additionally banish the targeted unit.] [Downing a fifth of vodka, he and his favorite plane of reality disappeared for millennia.]
+Lutis the Mad: 2/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, assault 5.; Overkill 1: Additionally banish the targeted unit.] [Downing a fifth of vodka, he and his favorite plane of reality disappeared for millennia.]
 
-Newtonia the White: 3/13p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; Tap to play a Common card from your hand and draw a card.] [Her quest for perfection has lead to her being trapped in the body of a doll. It's a long story.]
+Newtonia the White: 3/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; Tap to play a Common card from your hand and draw a card.] [Her quest for perfection has lead to her being trapped in the body of a doll. It's a long story.]
 
-Octicia the Cunning: 2/13p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. During your turn, you may remove a counter to assassinate 1.; When all counters are used up, summon Octicia from your sideboard.; Initial counters: 3.] [I'll find out what makes you squirm.]
+Octicia the Cunning: 2/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. During your turn, you may remove a counter to assassinate 1.; When all counters are used up, summon Octicia from your sideboard.; Initial counters: 3.] [I'll find out what makes you squirm.]
 
 Rhodango the Red: 4/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, become stalwart.] [Alone? But I have so many friends: wisdom, silence, solitude, peace of mind... ]
 
@@ -16,6 +16,6 @@ Samray the Swift: 5/12p [Legendary, Human, Mage, Leader] [This card starts in yo
 
 Takulev the Undying: 3/12p [Legendary, Undead, Mage, Leader] [Disloyal.; This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, play a unit from your graveyard.] [I still breathe — purely out of habit, of course.]
 
-Vizimir the Golden: 3/13p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; Whenever you play a card, gain 1 point.] [Respect must be learned before it can be earned.]
+Vizimir the Golden: 4/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; Whenever you play a card, gain 1 point.] [Respect must be learned before it can be earned.]
 
 

@@ -1,13 +1,16 @@
 package com.drcorchit.cards.fantasy
 
+import com.drcorchit.cards.fantasy.html.CardPage
 import com.drcorchit.cards.utils.Utils.replaceQuotes
+import com.drcorchit.cards.utils.html.HasProperties
+import com.drcorchit.justice.utils.StringUtils.normalize
 import java.io.File
 
 class FantasyCards(path: String, var imageRoot: String = "resources/images/fantasy_cards/cards/ChatGPT/Realistic/") {
 
     val cards = readFrom(path)
 
-    companion object {
+    companion object : HasProperties {
         val imageInput = File("resources/images/fantasy_cards_2")
         val imageOutput = File("resources/images/temporary/fantasy_cards_2")
 
@@ -71,6 +74,8 @@ class FantasyCards(path: String, var imageRoot: String = "resources/images/fanta
 
         val baseSet2 by lazy { FantasyCards("assets/txt/fantasy_cards_2/base_set", "resources/images/fantasy_cards_2") }
 
+        val cardDict by lazy { baseSet2.cards.associate { it.name.normalize() to CardPage(it) } }
+
         @JvmStatic
         fun readFrom(filename: String): List<FantasyCard> {
             return File(filename).listFiles()!!
@@ -79,6 +84,10 @@ class FantasyCards(path: String, var imageRoot: String = "resources/images/fanta
                         file.readLines().mapNotNull { parse(it) }
                     } else listOf()
                 }
+        }
+
+        override fun getProperty(property: String): Any? {
+            return cardDict[property]?.linkTo()
         }
     }
 }

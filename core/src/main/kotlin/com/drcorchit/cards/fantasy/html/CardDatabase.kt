@@ -2,6 +2,7 @@ package com.drcorchit.cards.fantasy.html
 
 import com.drcorchit.cards.fantasy.City
 import com.drcorchit.cards.fantasy.FantasyCard
+import com.drcorchit.cards.fantasy.FantasyCards
 import com.drcorchit.cards.fantasy.html.Generator.Companion.generator
 import com.drcorchit.cards.utils.html.HtmlFile
 import com.drcorchit.cards.utils.html.HtmlObject
@@ -26,34 +27,18 @@ class CardDatabase(val faction: City) :
         }
     }
 
-    val cards = JsonUtils.parseFromFile(jsonFile.path)?.first?.asJsonArray
-        ?: throw IllegalArgumentException("File is not json: $jsonFile")
+    val cards = FantasyCards.cardDict.values.filter { it.card.city == faction }
 
     override fun appendBody(): HtmlFile {
-        fun cardToHtml(card: FantasyCard): HtmlObject {
-            return HtmlObject(
-                "img", TreeMap(
-                    mapOf(
-                        "src" to "/images/cards/${faction.name}/${card.name.normalize()}.png",
-                        "alt" to card.name,
-                        "id" to card.name.normalize(),
-                        "class" to "databaseImage"
-                    )
-                )
-            )
-        }
-
-        body.withContent(HtmlObject("h2").withContent("Hover a card to enlarge."))
-        cards.map { it.asJsonObject }
-            .map { FantasyCard(it) }
-            .filter {
-                !it.isToken
+        body.withContent(HtmlObject("h2").withContent("Click a card for more information."))
+        cards.filter {
+                !it.card.isToken
             }
             .groupBy {
-                it.rarity
+                it.card.rarity
             }
             .mapValues { (_, list) ->
-                list.sortedBy { it.name }.map { card -> cardToHtml(card) }
+                list.sortedBy { it.card.name }.map { it.generateDatabaseEntry() }
             }.toSortedMap()
             .forEach { (rarity, cards) ->
                 val flex = HtmlObject("div").withStyle("display:flex; flex-wrap:wrap; justify-content: space-around;")
