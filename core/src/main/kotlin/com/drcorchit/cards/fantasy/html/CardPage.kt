@@ -12,6 +12,7 @@ class CardPage(val card: FantasyCard) :
     HtmlFile(card.name, null, File("resources/html/output/cards/${card.name.normalize()}.html")) {
     val normalized = card.name.normalize()
     val imageLink = "/images/cards/${card.city.name}/$normalized.png"
+    val dbLink = "/database/${card.city.name.normalize()}.html"
 
     init {
         val img = HtmlObject("img", TreeMap(mapOf(
@@ -35,8 +36,10 @@ class CardPage(val card: FantasyCard) :
             .withContent(img)
             .withContent(text)
 
+        val navText = "Back to ${card.city.name} faction cards"
+
         appendHeader()
-        append(Navigation())
+        append(Navigation(navText to dbLink))
         append(flexDiv)
     }
 

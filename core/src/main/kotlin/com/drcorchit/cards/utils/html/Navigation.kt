@@ -3,7 +3,7 @@ package com.drcorchit.cards.utils.html
 import com.drcorchit.cards.fantasy.html.Generator.Companion.generator
 
 class Navigation(
-    val up: Pair<String, String> = "Back to Main" to "index.html",
+    val up: Pair<String, String> = "Back to Main" to "/index.html",
     val prev: Pair<String, String>? = null,
     val next: Pair<String, String>? = null,
 ) : Renderable {
