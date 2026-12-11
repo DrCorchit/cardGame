@@ -1,0 +1,64 @@
+package com.drcorchit.cards.fantasy.html
+
+import com.drcorchit.cards.Main
+import com.drcorchit.cards.Main.Companion.lookupCardPage
+import com.drcorchit.cards.fantasy.FantasyCard
+import com.drcorchit.cards.fantasy.html.Generator.Companion.generator
+import com.drcorchit.cards.utils.html.HtmlFile
+import com.drcorchit.cards.utils.html.HtmlObject
+import com.drcorchit.cards.utils.html.Navigation
+import com.drcorchit.justice.utils.StringUtils.normalize
+import com.drcorchit.justice.utils.json.JsonUtils
+import com.google.gson.JsonObject
+import java.io.File
+
+class DeckPage(val name: String, val description: String, val gameplan: String, val cards: Map<FantasyCard, Int>) :
+    HtmlFile(name, null, File(generator.outputDir, "decks/${name.normalize()}.html")) {
+
+    override fun appendBody(): HtmlFile {
+        appendElement("h1", "Wizard Wars")
+        appendTitle("h2")
+        append(Navigation("Back to Decks" to "/decks.html"))
+        appendElement("p", description)
+        appendCards()
+        appendElement("p", gameplan)
+        return this
+    }
+
+    private fun appendCards() {
+        val sortedCards = cards.keys.sortedBy { it.cost }.sortedBy { it.rarity }.reversed()
+
+        val container = HtmlObject("div").withStyle("display: flex; flex-direction: column; justify-content: center;")
+        sortedCards.forEach {
+            val imgLink = "/images/cards/${it.city.name}/${it.name.normalize()}.png"
+            val img = HtmlObject("img").withClass("deckImage").withAttribute("src", imgLink)
+            val quantity = cards[it] ?: 0
+            val link = lookupCardPage(it).linkTo("${it.name} x$quantity").withContent(img)
+            container.withContent(link)
+        }
+
+        append(container)
+    }
+
+    companion object {
+        fun deserialize(json: JsonObject): DeckPage {
+            val name = json.get("name").asString
+            val description = json.get("description").asString
+            val gameplan = json.get("gameplan").asString
+            val cardsJson = json.get("cards").asJsonObject
+            val cards = cardsJson.entrySet().associate {
+                val card = Main.cardPages[it.key]
+                    ?: throw NoSuchElementException("No card found with key: ${it.key}")
+                card.card to it.value.asInt
+            }
+            return DeckPage(name, description, gameplan, cards)
+        }
+
+        val decksFolder = File("assets/json/decks")
+        val decks =
+            decksFolder.listFiles()!!
+                .mapNotNull { JsonUtils.parseFromFile(it.path) }
+                .map { it.first.asJsonObject }
+                .map { deserialize(it) }
+    }
+}

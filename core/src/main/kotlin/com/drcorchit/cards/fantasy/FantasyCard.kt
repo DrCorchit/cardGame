@@ -33,8 +33,7 @@ class FantasyCard(
     val tags: List<String>,
     val abilities: List<String>,
     val quote: String,
-    val sideboardCards: Map<String, Int> = mapOf(),
-    val strategyTags: List<String> = listOf()
+    val extraCards: Map<String, Int> = mapOf()
 ) : Drawable {
     val type = if (tags.contains("Tactic")) {
         CardType.Tactic
@@ -85,7 +84,6 @@ class FantasyCard(
         .mapNotNull { Keyword.keywordsDictionary[it] }
         .filter { it.description != null }
         .distinct()
-    //.sortedBy { it.id }
 
     val keywordText = keywords.joinToString("\n") { "${it.name}: ${it.description}" }
 
@@ -125,8 +123,7 @@ class FantasyCard(
         json.getAsJsonArray("tags").map { it.asString },
         loadAbility(json),
         json["quote"].asString,
-        json.getAsJsonObject("sideboard")?.entrySet()?.associate { it.key to it.value.asInt } ?: mapOf(),
-        json["strategy"]?.let { it.asJsonArray.map { ele -> ele.asString } } ?: listOf()
+        json.getAsJsonObject("extraCards")?.entrySet()?.associate { it.key to it.value.asInt } ?: mapOf(),
     )
 
     fun serialize(): JsonObject {
@@ -139,7 +136,6 @@ class FantasyCard(
         output.add("tags", tags.map { JsonPrimitive(it) }.toJsonArray())
         output.add("ability", abilities.map { JsonPrimitive(it) }.toJsonArray())
         output.addProperty("quote", quote)
-        output.add("strategy", strategyTags.map { JsonPrimitive(it) }.toJsonArray())
         return output
     }
 

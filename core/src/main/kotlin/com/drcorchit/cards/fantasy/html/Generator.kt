@@ -1,19 +1,22 @@
 package com.drcorchit.cards.fantasy.html
 
+import com.drcorchit.cards.Main
 import com.drcorchit.cards.fantasy.City
 import com.drcorchit.cards.fantasy.City.Companion.cities
 import com.drcorchit.cards.fantasy.FantasyCards
 import com.drcorchit.cards.fantasy.Leader
 import com.drcorchit.cards.fantasy.Leader.Companion.leaders
 import com.drcorchit.cards.utils.html.*
+import com.drcorchit.justice.utils.IOUtils
 import com.drcorchit.justice.utils.StringUtils.normalize
+import com.drcorchit.justice.utils.json.JsonUtils
 import com.drcorchit.justice.utils.logging.Logger
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import com.google.gson.JsonArray
 import com.google.gson.JsonParser
 import java.io.File
 import java.io.FileNotFoundException
-
 
 class Generator(val version: String, val inputDir: File, val outputDir: File) : HasProperties {
     val versionedOutputDir = File(outputDir, "version/$version")
@@ -78,7 +81,6 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
         deserializer = builder.create()
     }
 
-
     val leaderLoreEntries by lazy {
         leaders.values.map {
             val inputFile = File(inputDir, "lore/leaders/${it.name.normalize()}.html")
@@ -120,6 +122,15 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
         File(inputDir, "styles.css")
             .copyTo(File(Server.serviceDir, "styles.css"), true)
         logger.info("Copied styles.css")
+
+        //Save .json file for all cards to the output directory
+        //the resulting .json file is thus available on the website
+        val array = JsonArray(Main.cardPages.size)
+        Main.cardPages.values.map { it.card.serialize() }.forEach {
+            array.add(it)
+        }
+        val json = File(outputDir, "json/allCards.json")
+        IOUtils.writeFile(json.path, JsonUtils.GSON.toJson(array))
     }
 
     fun makeCardDatabase(i: Int) {
@@ -194,6 +205,13 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
             .appendBody()
             .save()
 
+        DecksToC.appendHeader()
+            .appendElement("h1", "Wizard Wars")
+            .appendTitle("h2")
+            .append(returnToIndex)
+            .appendBody()
+            .save()
+
         DatabaseToC.appendHeader()
             .appendElement("h1", "Wizard Wars")
             .appendTitle("h2")
@@ -210,7 +228,8 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
 
         for (i in dbList.indices) makeCardDatabase(i)
         for (i in loreList.indices) makeLoreEntry(i)
-        FantasyCards.cardDict.values.forEach { it.save() }
+        Main.cardPages.values.forEach { it.appendHeader().appendBody().save() }
+        DeckPage.decks.forEach { it.appendHeader().appendBody().save() }
     }
 
     override fun toString(): String {

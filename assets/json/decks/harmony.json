@@ -1,0 +1,28 @@
+{
+  "name": "Harmony",
+  "description": "A colorful engine deck for the Avalon faction that thrives off of racial tag diversity.",
+  "gameplan": "Our plan in round 1 is to generate points with our core bronze package: {{cards.tree_elf}}, {{cards.elven_princess}}, {{cards.dryad_ranger}}, {{cards.treant_sapling}}, and {{cards.dwarven_hermit}}. If our opponent allows us, we will set up carryover via our stalwart cards and {{cards.grandmother_autumn}}. We can play {{cards.aelshamyr}} in any round, but the more robust {{cards.treehomes}} we will try to save for when we are pushing for victory. {{cards.undine}} and {{cards.hurricane}} can be used at any time for tempo. If our opponent allows us, we can use {{cards.tarzan}} to retrigger the Human racial tag for Harmony. This deck may struggle against decks that present few Tarzan targets.",
+  "cards": {
+    "anzia_the_yeek": 1,
+    "prophecy": 1,
+    "allmother": 1,
+    "tarzan": 1,
+    "treehomes": 1,
+    "grandmother_autumn": 1,
+    "anastasia_wildshape": 1,
+    "hurricane": 1,
+    "undine": 1,
+    "aelshamyr": 1,
+    "guinevere": 1,
+    "jungle": 2,
+    "oasis": 1,
+    "tree_elf": 2,
+    "elven_princess": 2,
+    "dwarven_hermit": 2,
+    "mountain_gorilla": 2,
+    "goblin_frogman": 2,
+    "selkie": 2,
+    "treant_sapling": 2,
+    "dryad_ranger": 2
+  }
+}

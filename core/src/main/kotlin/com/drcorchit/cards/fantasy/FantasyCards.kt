@@ -1,5 +1,6 @@
 package com.drcorchit.cards.fantasy
 
+import com.drcorchit.cards.Main
 import com.drcorchit.cards.fantasy.html.CardPage
 import com.drcorchit.cards.utils.Utils.replaceQuotes
 import com.drcorchit.cards.utils.html.HasProperties
@@ -22,11 +23,10 @@ class FantasyCards(path: String, var imageRoot: String = "resources/images/fanta
         val tagsRegex = "(?<tags>.*?)"
         val abilityRegex = "(?<abilities>.*?)"
         val quoteRegex = "(?<quote>.*?)"
-        val sideboardRegex = "(?<sideboard>.*?)"
-        //val strategyRegex = "(?<strategy>.*)"
+        val extraCardsRegex = "(?<extraCards>.*?)"
 
         val regex =
-            Regex("$nameRegex: *$statsRegex *\\[$tagsRegex] *\\[$abilityRegex] *\\[$quoteRegex]( *\\[$sideboardRegex])?")
+            Regex("$nameRegex: *$statsRegex *\\[$tagsRegex] *\\[$abilityRegex] *\\[$quoteRegex]( *\\[$extraCardsRegex])?")
 
         val cardRefRegex = Regex("(?<count>\\d+)x\"(?<name>.*?)\"")
 
@@ -45,7 +45,7 @@ class FantasyCards(path: String, var imageRoot: String = "resources/images/fanta
                 val tags = match["tags"]!!.value.split(",").map { it.trim() }
                 val abilities = match["abilities"]!!.value.replaceQuotes().split(";")
                 val quote = match["quote"]!!.value.replaceQuotes()
-                val sideboard = match["sideboard"]
+                val extraCards = match["extraCards"]
                     ?.let {
                         it.value.split(",").associate { entry ->
                             val parsed = cardRefRegex.matchEntire(entry.trim())
@@ -60,7 +60,7 @@ class FantasyCards(path: String, var imageRoot: String = "resources/images/fanta
                     }
                     ?: mapOf()
 
-                return FantasyCard(name, power, cost, armor, tags, abilities, quote, sideboard)
+                return FantasyCard(name, power, cost, armor, tags, abilities, quote, extraCards)
             } catch (e: Exception) {
                 println("Error parsing line: $str")
                 e.printStackTrace()
@@ -74,8 +74,6 @@ class FantasyCards(path: String, var imageRoot: String = "resources/images/fanta
 
         val baseSet2 by lazy { FantasyCards("assets/txt/fantasy_cards_2/base_set", "resources/images/fantasy_cards_2") }
 
-        val cardDict by lazy { baseSet2.cards.associate { it.name.normalize() to CardPage(it) } }
-
         @JvmStatic
         fun readFrom(filename: String): List<FantasyCard> {
             return File(filename).listFiles()!!
@@ -87,7 +85,7 @@ class FantasyCards(path: String, var imageRoot: String = "resources/images/fanta
         }
 
         override fun getProperty(property: String): Any? {
-            return cardDict[property]?.linkTo()
+            return Main.cardPages[property]?.linkTo()
         }
     }
 }

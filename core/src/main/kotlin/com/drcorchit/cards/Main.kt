@@ -13,6 +13,7 @@ import com.drcorchit.cards.space.SpaceCard2LargeWindow.Companion.cardbacks
 import com.drcorchit.cards.space.SpaceCard2LargeWindow.Companion.disasters
 import com.drcorchit.cards.fantasy.*
 import com.drcorchit.cards.fantasy.FantasyCard.Companion.totalAbilityTextH
+import com.drcorchit.cards.fantasy.html.CardPage
 import com.drcorchit.cards.graphics.CardActor
 import com.drcorchit.cards.graphics.Draw
 import com.drcorchit.cards.space.SpaceCard
@@ -55,6 +56,17 @@ class Main : ApplicationAdapter() {
         val allFantasyCards by lazy { FantasyCards.baseSet.cards + FantasyCards.expac1.cards + FantasyCards.tokens.cards }
 
         val cards by lazy { FantasyCards.baseSet2.cards }
+
+        val cardPages by lazy {
+            Main.cards.associate {
+                it.name.normalize() to CardPage(it)
+            }
+        }
+
+        fun lookupCardPage(card: FantasyCard): CardPage {
+            return cardPages[card.name.normalize()]!!
+        }
+
         val cardsByName by lazy { cards.associateBy { it.name } }
         val cardCounts by lazy {
             val counts = cards.associateWith {
@@ -64,7 +76,7 @@ class Main : ApplicationAdapter() {
             }.toMutableMap()
             cards.forEach {
                 try {
-                    it.sideboardCards.forEach { pair ->
+                    it.extraCards.forEach { pair ->
                         val key = cardsByName[pair.key]!!
                         counts[key] = (counts[key] ?: 0) + pair.value
                     }
