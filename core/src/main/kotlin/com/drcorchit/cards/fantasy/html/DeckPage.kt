@@ -32,11 +32,15 @@ class DeckPage(val name: String, val description: String, val gameplan: String, 
         sortedCards.forEach {
             val imgLink = "/images/cards/${it.city.name}/${it.name.normalize()}.png"
             val img = HtmlObject("img").withClass("deckImage").withAttribute("src", imgLink)
+            //val box = HtmlObject("div").withStyle("display: flex; justify-content: space-between; background-size: 100% 100%; background-image: url('/images/footer.png'); background-position: center;")
+            val box = HtmlObject("div").withStyle("display: flex; justify-content: space-between; align-content: center;")
             val quantity = cards[it] ?: 0
-            val link = lookupCardPage(it).linkTo("${it.name} x$quantity").withContent(img)
-            container.withContent(link)
+            val link = lookupCardPage(it).linkTo("${it.name} x$quantity")
+            box.withContent(link)//.withContent(img)
+            container.withContent(box)
         }
 
+        append(HtmlObject("h2").withContent("Cards"))
         append(container)
     }
 

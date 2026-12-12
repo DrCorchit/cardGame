@@ -38,7 +38,6 @@ pre { background-color: #444; border-radius: 3px; padding: 4px; margin: 10px 0px
 .deckImage {
     width: 60px;
     height: auto;
-    display: block;
 }
 
 .databaseImage {
