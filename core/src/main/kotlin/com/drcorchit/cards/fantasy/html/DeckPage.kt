@@ -20,7 +20,9 @@ class DeckPage(val name: String, val description: String, val gameplan: String, 
         appendTitle("h2")
         append(Navigation("Back to Decks" to "/decks.html"))
         appendElement("p", description)
+        append(HtmlObject("h2").withContent("Cards"))
         appendCards()
+        append(HtmlObject("h2").withContent("Gameplan"))
         appendElement("p", gameplan)
         return this
     }
@@ -28,20 +30,29 @@ class DeckPage(val name: String, val description: String, val gameplan: String, 
     private fun appendCards() {
         val sortedCards = cards.keys.sortedBy { it.cost }.sortedBy { it.rarity }.reversed()
 
-        val container = HtmlObject("div").withStyle("display: flex; flex-direction: column; justify-content: center;")
+        val innerContainerStyle = "display: flex; " +
+            "flex-direction: column; " +
+            "justify-content: center; " +
+            "padding: 20px; " +
+            "background-size: 100% 100%; " +
+            "background-image: url('/images/p2.png'); " +
+            "background-position: center;"
+        val innerContainer = HtmlObject("div").withStyle(innerContainerStyle).withClass("deck")
         sortedCards.forEach {
             val imgLink = "/images/cards/${it.city.name}/${it.name.normalize()}.png"
             val img = HtmlObject("img").withClass("deckImage").withAttribute("src", imgLink)
             //val box = HtmlObject("div").withStyle("display: flex; justify-content: space-between; background-size: 100% 100%; background-image: url('/images/footer.png'); background-position: center;")
             val box = HtmlObject("div").withStyle("display: flex; justify-content: space-between; align-content: center;")
             val quantity = cards[it] ?: 0
-            val link = lookupCardPage(it).linkTo("${it.name} x$quantity")
+            val link = lookupCardPage(it).linkTo("${it.name} x$quantity").withClass("deck")
             box.withContent(link)//.withContent(img)
-            container.withContent(box)
+            innerContainer.withContent(box)
         }
 
-        append(HtmlObject("h2").withContent("Cards"))
-        append(container)
+        val outerContainer = HtmlObject("div").withStyle("display: flex; justify-content: space-evenly;")
+            .withContent(innerContainer)
+
+        append(outerContainer)
     }
 
     companion object {

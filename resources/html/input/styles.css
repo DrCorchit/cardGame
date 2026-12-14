@@ -1,8 +1,8 @@
 html { font-family: "Calibri"; color: #CCC; background-color: black; }
 body { margin: auto; max-width: 720px; }
-h1 { font-family: "Aboreto"; font-size: 36pt; text-align: center; color: #cb0; margin: 20px 0; }
+h1 { font-family: "Aboreto"; font-size: 36pt; text-align: center; color: #CB0; margin: 20px 0; }
 h2, h3, h4, h5 { font-family: "Aboreto"; }
-h2 { font-size: 16pt; font-weight: normal; text-align: center; color: #cb0; margin: 15px 0 15px 0; }
+h2 { font-size: 16pt; font-weight: normal; text-align: center; color: #CB0; margin: 15px 0 15px 0; }
 h3 { font-size: 24pt; text-align: center; color: #CB0; margin: 10px 0 10px 0 }
 h4 { margin-bottom: 5px; margin-top: 20px; color: #CCC; font-size: 20pt; }
 h5 { margin-bottom: 5px; margin-top: 20px; color: #AAA; font-size: 16pt; }
@@ -46,7 +46,7 @@ pre { background-color: #444; border-radius: 3px; padding: 4px; margin: 10px 0px
   display: block;
 }
 
-.databaseImage:hover{
+.databaseImage:hover {
     transform:scale(1.5);
 }
 
@@ -77,11 +77,16 @@ button.h5:hover:after {
 }
 
 li, p, a { font-size: 14pt; line-height: 100%; margin: 0 0 10px 0; }
+
 blockquote { font-size: 9pt; line-height: 100)%; }
 ul, li { margin: 10px 0px 10px 0px; }
 a:link { color: #cb0 }
 a:visited { color : #980 }
 a:hover { color: #fff }
+
+a.deck:link { color: #CCC }
+a.deck:visited { color: #888 }
+a.deck:hover { color: #FFF }
 
 table { border-collapse: collapse; width: 100%; margin: 10px 0 10px 0; }
 tr:nth-child(odd) { background-color: #30302C; }
