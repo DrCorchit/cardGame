@@ -12,7 +12,13 @@ import com.drcorchit.justice.utils.json.JsonUtils
 import com.google.gson.JsonObject
 import java.io.File
 
-class DeckPage(val name: String, val description: String, val gameplan: String, val cards: Map<FantasyCard, Int>) :
+class DeckPage(
+    val name: String,
+    val description: String,
+    val gameplan: String,
+    val cards: Map<FantasyCard, Int>,
+    val considerations: Map<String, String>
+) :
     HtmlFile(name, null, File(generator.outputDir, "decks/${name.normalize()}.html")) {
 
     val imageFileInput = File(generator.inputDir, "images/decks/${name.normalize()}.png")
@@ -21,7 +27,20 @@ class DeckPage(val name: String, val description: String, val gameplan: String, 
         appendElement("h1", "Wizard Wars")
         appendTitle("h2")
         append(Navigation("Back to Decks" to "/decks.html"))
-        appendElement("p", description)
+
+        if (imageFileInput.exists()) {
+            append(
+                HtmlObject("img")
+                    .withAttribute("src", "/images/decks/${name.normalize()}.png")
+                    .withAttribute("alt", name)
+                    .withStyle("width: 100%; height: auto;")
+            )
+        }
+
+        append(HtmlObject("p")
+            .withStyle("text-align: center; ")
+            .withContent(description))
+
         appendCards()
         return this
     }
@@ -37,21 +56,19 @@ class DeckPage(val name: String, val description: String, val gameplan: String, 
             "background-image: url('/images/parchment.png'); " +
             "background-position: center;"
         val innerContainer = HtmlObject("div").withStyle(innerContainerStyle)
-        sortedCards.forEach {
-            val rarity = it.key
-            val rarityCards = it.value
+        sortedCards.forEach { entry ->
+            val rarity = entry.key
+            val rarityCards = entry.value
 
             innerContainer.withContent(HtmlObject("h6").withContent(rarity.name))
-            rarityCards.sortedByDescending { it.key.name }.forEach { entry ->
-                val card = entry.key
-                val count = entry.value
-                val imgLink = "/images/cards/${card.city.name}/${card.name.normalize()}.png"
-                val img = HtmlObject("img").withClass("deckImage").withAttribute("src", imgLink)
-                //val box = HtmlObject("div").withStyle("display: flex; justify-content: space-between; background-size: 100% 100%; background-image: url('/images/footer.png'); background-position: center;")
+            rarityCards.sortedBy { it.key.name }.forEach { cardCount ->
+                val card = cardCount.key
+                val count = cardCount.value
                 val box =
                     HtmlObject("div").withStyle("display: flex; justify-content: space-between; align-content: center;")
-                val link = lookupCardPage(card).linkTo("${card.name} x$count").withClass("deck")
-                box.withContent(link)//.withContent(img)
+                val linkText = if (count == 1) card.name else "${card.name} x$count"
+                val link = lookupCardPage(card).linkTo(linkText).withClass("deck")
+                box.withContent(link)
                 innerContainer.withContent(box)
             }
         }
@@ -69,13 +86,21 @@ class DeckPage(val name: String, val description: String, val gameplan: String, 
             .withContent(HtmlObject("h2").withContent("Gameplan"))
             .withContent(HtmlObject("p").withContent(gameplan))
 
-        if (imageFileInput.exists()) {
-            gameplanContainer.withContent(
-                HtmlObject("img")
-                    .withAttribute("src", "/images/decks/${name.normalize()}.png")
-                    .withAttribute("alt", name)
-                    .withStyle("width: 100%; height: auto;")
-            )
+        if (considerations.isNotEmpty()) {
+            val list = HtmlObject("ul")
+            considerations.forEach { cardKey, desc ->
+                val card = Main.cardPages[cardKey]
+                if (card != null) {
+                    list.withContent(
+                        HtmlObject("li")
+                            .withContent(card.linkTo())
+                            .withContent(": $desc")
+                    )
+                }
+            }
+
+            gameplanContainer.withContent(HtmlObject("h2").withContent("Considerations"))
+            gameplanContainer.withContent(list)
         }
 
         val master = HtmlObject("div")
@@ -97,7 +122,15 @@ class DeckPage(val name: String, val description: String, val gameplan: String, 
                     ?: throw NoSuchElementException("No card found with key: ${it.key}")
                 card.card to it.value.asInt
             }
-            return DeckPage(name, description, gameplan, cards)
+
+            val considerations = if (json.has("considerations")) {
+                val consJson = json["considerations"]?.asJsonObject ?: JsonObject()
+                consJson.entrySet().associate { it.key to it.value.asString }
+            } else {
+                mapOf()
+            }
+
+            return DeckPage(name, description, gameplan, cards, considerations)
         }
 
         val decksFolder = File("assets/json/decks")

@@ -85,8 +85,8 @@ a:link { color: #cb0 }
 a:visited { color : #980 }
 a:hover { color: #fff }
 
-a.deck:link { color: #CCC }
-a.deck:visited { color: #888 }
+a.deck:link { color: #DDD }
+a.deck:visited { color: #AAA }
 a.deck:hover { color: #FFF }
 
 table { border-collapse: collapse; width: 100%; margin: 10px 0 10px 0; }

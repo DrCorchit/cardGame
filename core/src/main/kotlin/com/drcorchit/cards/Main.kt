@@ -58,7 +58,7 @@ class Main : ApplicationAdapter() {
         val cards by lazy { FantasyCards.baseSet2.cards }
 
         val cardPages by lazy {
-            Main.cards.associate {
+            cards.associate {
                 it.name.normalize() to CardPage(it)
             }
         }

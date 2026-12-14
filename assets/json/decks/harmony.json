@@ -1,7 +1,19 @@
 {
   "name": "Harmony",
   "description": "A colorful engine deck for the Avalon faction that thrives off of racial tag diversity.",
-  "gameplan": "Our plan in round 1 is to generate points with our core bronze package: {{cards.tree_elf}}, {{cards.elven_princess}}, {{cards.dryad_ranger}}, {{cards.treant_sapling}}, and {{cards.dwarven_hermit}}. If our opponent allows us, we will set up carryover via our stalwart cards and {{cards.grandmother_autumn}}. We can play {{cards.aelshamyr}} in any round, but the more robust {{cards.treehomes}} we will try to save for when we are pushing for victory. {{cards.undine}} and {{cards.hurricane}} can be used at any time for tempo. If our opponent allows us, we can use {{cards.tarzan}} to retrigger the Human racial tag for Harmony. This deck may struggle against decks that present few Tarzan targets.",
+  "gameplan": "Our plan in round 1 is to generate points with our core bronze package. We prefer to open with {{cards.jungle}} followed by {{cards.tree_elf}}. We then follow up with cards like {{cards.treant_sapling}}, {{cards.dryad_ranger}}, and {{cards.elven_princess}}. We will play {{cards.dwarven_hermit}} whenever we can accumulate enough diversity. If our opponent allows us, we will set up carryover via our stalwart cards and {{cards.grandmother_autumn}}. We can play {{cards.aelshamyr}} in any round, but the more robust {{cards.treehomes}} we will try to save for when we are pushing for victory. {{cards.undine}} and {{cards.hurricane}} can be used at any time for tempo. If our opponent allows us, we can use {{cards.tarzan}} to retrigger the Human racial tag for Harmony. This deck may struggle against decks that present few Tarzan targets.",
+  "considerations": {
+    "dryad_enchantress": "Dryad Enchantress is a valid alternative to Dryad Ranger.",
+    "fairy_ring": "Fairy Ring is a cheaper alternative to Selkie.",
+    "firefly": "Firefly provides a unique racial tag. Can replace Jungle.",
+    "goblin_assassin": "A more expensive replacement for Goblin Frogman that combinates well with Tarzan.",
+    "goblin_warrior": "A more expensive replacement for Goblin Frogman that provides much needed {{files.glossary.tempo}}.",
+    "jack_frost": "An excellent contender for the Fairy racial tag. A water-mana spender that acts as both a control and tech card.",
+    "lady_of_the_lake": "A serious contender for the Human racial category that can replace the more expensive Tarzan. Requires a Weapon card in deck.",
+    "merlin": "Can replay an allied unit to retrigger a racial tag, but the human racial tag is already crowded.",
+    "puck": "A decent tutor for high-end golds, but does not trigger harmony or {{files.glossary.tutor}} key cards like hurricane and Treehomes.",
+    "grima_goblin_hag_queen": "Excluded due to its cost, but a strong pick for the Ogroid racial tag."
+  },
   "cards": {
     "anzia_the_yeek": 1,
     "prophecy": 1,
