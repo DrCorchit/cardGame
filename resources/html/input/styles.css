@@ -1,12 +1,13 @@
 html { font-family: "Calibri"; color: #CCC; background-color: black; }
 body { margin: auto; max-width: 720px; }
 h1 { font-family: "Aboreto"; font-size: 36pt; text-align: center; color: #CB0; margin: 20px 0; }
-h2, h3, h4, h5 { font-family: "Aboreto"; }
+h2, h3, h4, h5, h6 { font-family: "Aboreto"; }
 h2 { font-size: 16pt; font-weight: normal; text-align: center; color: #CB0; margin: 15px 0 15px 0; }
 h3 { font-size: 24pt; text-align: center; color: #CB0; margin: 10px 0 10px 0 }
 h4 { margin-bottom: 5px; margin-top: 20px; color: #CCC; font-size: 20pt; }
 h5 { margin-bottom: 5px; margin-top: 20px; color: #AAA; font-size: 16pt; }
-h4:after, h5:after {
+h6 { margin-bottom: 5px; margin-top: 5px; color: #FFF; font-size: 14pt; }
+h4:after, h5:after, h6:after {
     content:' ';
     display:block;
     border: .5px solid #aaa;

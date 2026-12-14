@@ -15,20 +15,19 @@ import java.io.File
 class DeckPage(val name: String, val description: String, val gameplan: String, val cards: Map<FantasyCard, Int>) :
     HtmlFile(name, null, File(generator.outputDir, "decks/${name.normalize()}.html")) {
 
+    val imageFileInput = File(generator.inputDir, "images/decks/${name.normalize()}.png")
+
     override fun appendBody(): HtmlFile {
         appendElement("h1", "Wizard Wars")
         appendTitle("h2")
         append(Navigation("Back to Decks" to "/decks.html"))
         appendElement("p", description)
-        //append(HtmlObject("h2").withContent("Cards"))
         appendCards()
-        //append(HtmlObject("h2").withContent("Gameplan"))
-        //appendElement("p", gameplan)
         return this
     }
 
     private fun appendCards() {
-        val sortedCards = cards.keys.sortedBy { it.cost }.sortedBy { it.rarity }.reversed()
+        val sortedCards = cards.entries.groupBy { it.key.rarity }
 
         val innerContainerStyle = "display: flex; " +
             "flex-direction: column; " +
@@ -37,30 +36,47 @@ class DeckPage(val name: String, val description: String, val gameplan: String, 
             "background-size: 100% 100%; " +
             "background-image: url('/images/parchment.png'); " +
             "background-position: center;"
-        val innerContainer = HtmlObject("div").withStyle(innerContainerStyle).withClass("deck")
+        val innerContainer = HtmlObject("div").withStyle(innerContainerStyle)
         sortedCards.forEach {
-            val imgLink = "/images/cards/${it.city.name}/${it.name.normalize()}.png"
-            val img = HtmlObject("img").withClass("deckImage").withAttribute("src", imgLink)
-            //val box = HtmlObject("div").withStyle("display: flex; justify-content: space-between; background-size: 100% 100%; background-image: url('/images/footer.png'); background-position: center;")
-            val box = HtmlObject("div").withStyle("display: flex; justify-content: space-between; align-content: center;")
-            val quantity = cards[it] ?: 0
-            val link = lookupCardPage(it).linkTo("${it.name} x$quantity").withClass("deck")
-            box.withContent(link)//.withContent(img)
-            innerContainer.withContent(box)
+            val rarity = it.key
+            val rarityCards = it.value
+
+            innerContainer.withContent(HtmlObject("h6").withContent(rarity.name))
+            rarityCards.sortedByDescending { it.key.name }.forEach { entry ->
+                val card = entry.key
+                val count = entry.value
+                val imgLink = "/images/cards/${card.city.name}/${card.name.normalize()}.png"
+                val img = HtmlObject("img").withClass("deckImage").withAttribute("src", imgLink)
+                //val box = HtmlObject("div").withStyle("display: flex; justify-content: space-between; background-size: 100% 100%; background-image: url('/images/footer.png'); background-position: center;")
+                val box =
+                    HtmlObject("div").withStyle("display: flex; justify-content: space-between; align-content: center;")
+                val link = lookupCardPage(card).linkTo("${card.name} x$count").withClass("deck")
+                box.withContent(link)//.withContent(img)
+                innerContainer.withContent(box)
+            }
         }
 
         val outerContainer = HtmlObject("div").withStyle("display: flex; justify-content: space-evenly;")
             .withContent(innerContainer)
 
         val cardsContainer = HtmlObject("div")
-            .withStyle("width: 35%;")
+            .withStyle("width: 40%;")
             .withContent(HtmlObject("h2").withContent("Cards"))
             .withContent(outerContainer)
 
         val gameplanContainer = HtmlObject("div")
-            .withStyle("width: 65%;")
+            .withStyle("width: 60%;")
             .withContent(HtmlObject("h2").withContent("Gameplan"))
             .withContent(HtmlObject("p").withContent(gameplan))
+
+        if (imageFileInput.exists()) {
+            gameplanContainer.withContent(
+                HtmlObject("img")
+                    .withAttribute("src", "/images/decks/${name.normalize()}.png")
+                    .withAttribute("alt", name)
+                    .withStyle("width: 100%; height: auto;")
+            )
+        }
 
         val master = HtmlObject("div")
             .withStyle("display: flex;")
