@@ -20,10 +20,10 @@ class DeckPage(val name: String, val description: String, val gameplan: String, 
         appendTitle("h2")
         append(Navigation("Back to Decks" to "/decks.html"))
         appendElement("p", description)
-        append(HtmlObject("h2").withContent("Cards"))
+        //append(HtmlObject("h2").withContent("Cards"))
         appendCards()
-        append(HtmlObject("h2").withContent("Gameplan"))
-        appendElement("p", gameplan)
+        //append(HtmlObject("h2").withContent("Gameplan"))
+        //appendElement("p", gameplan)
         return this
     }
 
@@ -35,7 +35,7 @@ class DeckPage(val name: String, val description: String, val gameplan: String, 
             "justify-content: center; " +
             "padding: 20px; " +
             "background-size: 100% 100%; " +
-            "background-image: url('/images/p2.png'); " +
+            "background-image: url('/images/parchment.png'); " +
             "background-position: center;"
         val innerContainer = HtmlObject("div").withStyle(innerContainerStyle).withClass("deck")
         sortedCards.forEach {
@@ -52,7 +52,22 @@ class DeckPage(val name: String, val description: String, val gameplan: String, 
         val outerContainer = HtmlObject("div").withStyle("display: flex; justify-content: space-evenly;")
             .withContent(innerContainer)
 
-        append(outerContainer)
+        val cardsContainer = HtmlObject("div")
+            .withStyle("width: 35%;")
+            .withContent(HtmlObject("h2").withContent("Cards"))
+            .withContent(outerContainer)
+
+        val gameplanContainer = HtmlObject("div")
+            .withStyle("width: 65%;")
+            .withContent(HtmlObject("h2").withContent("Gameplan"))
+            .withContent(HtmlObject("p").withContent(gameplan))
+
+        val master = HtmlObject("div")
+            .withStyle("display: flex;")
+            .withContent(cardsContainer)
+            .withContent(gameplanContainer)
+
+        append(master)
     }
 
     companion object {
