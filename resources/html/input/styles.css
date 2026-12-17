@@ -51,6 +51,11 @@ pre { background-color: #444; border-radius: 3px; padding: 4px; margin: 10px 0px
     transform:scale(1.5);
 }
 
+.manaImage {
+    width: 20px;
+    height: auto;
+}
+
 .roundRect {
   border-radius: 16px;
   background-color: #0c0c0c;
@@ -154,6 +159,12 @@ td { font-size: 10pt; border: 1px solid #AA8; padding: 4px; }
 }
 .nobr {
     white-space: nowrap;
+}
+
+pre {
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
 }
 
 a.tooltip {

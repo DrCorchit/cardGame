@@ -12,10 +12,10 @@ Octicia the Cunning: 2/12p [Legendary, Human, Mage, Leader] [This card starts in
 
 Rhodango the Red: 4/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, become stalwart.] [Alone? But I have so many friends: wisdom, silence, solitude, peace of mind... ]
 
-Samray the Swift: 5/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, draw three cards, then place three cards from your hand at the top of your deck in any order.] [Sometimes, there's no middle ground between being the hero and the villain.]
+Samray the Swift: 6/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, draw three cards, then place three cards from your hand at the top of your deck in any order.] [Sometimes, there's no middle ground between being the hero and the villain.]
 
-Takulev the Undying: 3/12p [Legendary, Undead, Mage, Leader] [Disloyal.; This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, play a unit from your graveyard.] [I still breathe — purely out of habit, of course.]
+Takulev the Undying: 2/12p [Legendary, Undead, Mage, Leader] [Disloyal.; This card starts in your sideboard. You may play this card from your sideboard during your turn.; When played, play a unit from your graveyard.] [I still breathe — purely out of habit, of course.]
 
-Vizimir the Golden: 4/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; Whenever you play a card, gain 1 point.] [Respect must be learned before it can be earned.]
+Vizimir the Golden: 3/12p [Legendary, Human, Mage, Leader] [This card starts in your sideboard. You may play this card from your sideboard during your turn.; Whenever you play a card, gain 1 point.] [Respect must be learned before it can be earned.]
 
 

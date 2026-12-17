@@ -65,8 +65,9 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
             "factions" -> City.Companion
             "leaders" -> Leader.Companion
             "cards" -> FantasyCards.Companion
+            "glossary" -> Glossary
 
-            "files" -> object : HasProperties {
+            "pages" -> object : HasProperties {
                 override fun getProperty(property: String): Any? {
                     return filesMap[property.normalize()]
                 }
@@ -182,21 +183,21 @@ class Generator(val version: String, val inputDir: File, val outputDir: File) : 
             .appendHeader()
             .appendTitle("h1")
             .appendBody()
-            .save(File(Server.serviceDir, "index.html"))
+            .save()
 
         Rules.appendHeader()
             .appendTitle("h1")
             .append(returnToIndex)
             .appendBody()
             .append(returnToIndex)
-            .save(File(Server.serviceDir, "rules.html"))
+            .save()
 
         Glossary.appendHeader()
             .appendTitle("h1")
             .append(returnToIndex)
             .appendBody()
             .append(returnToIndex)
-            .save(File(Server.serviceDir, "glossary.html"))
+            .save()
 
         LoreToC.appendHeader()
             .appendElement("h1", "Wizard Wars")

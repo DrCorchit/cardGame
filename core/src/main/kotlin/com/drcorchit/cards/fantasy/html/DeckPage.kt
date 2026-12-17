@@ -17,7 +17,7 @@ class DeckPage(
     val description: String,
     val gameplan: String,
     val cards: Map<FantasyCard, Int>,
-    val considerations: Map<String, String>
+    val considerations: Map<FantasyCard, String>
 ) :
     HtmlFile(name, null, File(generator.outputDir, "decks/${name.normalize()}.html")) {
 
@@ -37,9 +37,11 @@ class DeckPage(
             )
         }
 
-        append(HtmlObject("p")
-            .withStyle("text-align: center; ")
-            .withContent(description))
+        append(
+            HtmlObject("p")
+                .withStyle("text-align: center; ")
+                .withContent(description)
+        )
 
         appendCards()
         return this
@@ -88,15 +90,13 @@ class DeckPage(
 
         if (considerations.isNotEmpty()) {
             val list = HtmlObject("ul")
-            considerations.forEach { cardKey, desc ->
-                val card = Main.cardPages[cardKey]
-                if (card != null) {
-                    list.withContent(
-                        HtmlObject("li")
-                            .withContent(card.linkTo())
-                            .withContent(": $desc")
-                    )
-                }
+            considerations.forEach { (card, desc) ->
+                val cardPage = Main.cardPages[card.name.normalize()]!!
+                list.withContent(
+                    HtmlObject("li")
+                        .withContent(cardPage.linkTo())
+                        .withContent(": $desc")
+                )
             }
 
             gameplanContainer.withContent(HtmlObject("h2").withContent("Considerations"))
@@ -125,7 +125,11 @@ class DeckPage(
 
             val considerations = if (json.has("considerations")) {
                 val consJson = json["considerations"]?.asJsonObject ?: JsonObject()
-                consJson.entrySet().associate { it.key to it.value.asString }
+                consJson.entrySet().associate {
+                    val card = Main.cardPages[it.key]
+                        ?: throw NoSuchElementException("No card found with key: ${it.key}")
+                    card.card to it.value.asString
+                }
             } else {
                 mapOf()
             }

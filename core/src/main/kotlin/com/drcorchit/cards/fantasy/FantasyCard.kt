@@ -82,10 +82,10 @@ class FantasyCard(
         .flatMap { it.split(Regex("[ #]")) }
         .map { it.normalize() }
         .mapNotNull { Keyword.keywordsDictionary[it] }
-        .filter { it.description != null }
+        .filter { it.helptext != null }
         .distinct()
 
-    val keywordText = keywords.joinToString("\n") { "${it.name}: ${it.description}" }
+    val keywordText = keywords.joinToString("\n") { "${it.name}: ${it.helptext}" }
 
     val pngImage = File("$imageInput/${city.name}/${name.normalize()}.png")
     val jpgImage = File("$imageInput/${city.name}/${name.normalize()}.jpg")

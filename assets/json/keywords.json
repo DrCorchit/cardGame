@@ -2,171 +2,179 @@
   {
     "name": "Spawn",
     "synonyms": ["spawns", "spawned"],
-    "_description": "Turn a number of mana dice to the indicated faces."
+    "_helptext": "Turn a number of mana dice to the indicated faces.",
+    "glossary": "To spawn mana of a specific type means to take a common or allied mana die of your choice and turn it to a specific face. This is usually done to prepare “expend” card abilities."
   },
   {
     "name": "Expend",
-    "synonyms": ["expend", "expends", "expended"],
-    "_description": "Reroll a number of mana dice with the indicated faces."
+    "synonyms": ["expends", "expended"],
+    "_helptext": "Reroll a number of mana dice with the indicated faces.",
+    "glossary": "To expend mana of a specific type means to take a common or allied mana die of that type and reroll it. Even if it comes back to the same face it was originally, it counts as having expended the mana. Expending mana is the inverse of spawning mana, and is required for many card abilities."
+  },
+  {
+    "name": "Play",
+    "synonyms": ["plays", "played"],
+    "glossary": "To play a card means to move it to the battlefield, triggering its “when played” ability. (As opposed to “summon” which bypasses the “when played” ability. Tactic cards are an exception to this rule, since they enter the graveyard instead of the battlefield when played."
   },
   {
     "name": "Destroy",
     "synonyms": ["destroys", "destroyed"],
-    "description": "Move a card from the battlefield to the graveyard."
+    "helptext": "Move a card from the battlefield to the graveyard."
   },
   {
     "name": "Create",
     "synonyms": ["creates", "created"],
-    "description": "Introduce a card to the game."
+    "helptext": "Introduce a card to the game."
   },
   {
     "name": "Discard",
     "synonyms": ["discards", "discarded"],
-    "description": "Move a card from hand or deck to the graveyard."
+    "helptext": "Move a card from hand or deck to the graveyard."
   },
   {
     "name": "Banish",
     "synonyms": ["banishes", "banished"],
-    "description": "Remove a card from the game."
+    "helptext": "Remove a card from the game."
   },
   {
     "name": "Assault X",
-    "_description": "Damage a unit by X.",
+    "_helptext": "Damage a unit by X.",
+    "glossary": "To assault a unit by X means to damage it by X. If the total damage equals or exceeds the unit's combined power and armor, the unit is destroyed. Note that units can inherit power and armor from equipment. Also, assaults from multiple sources can be combined to contribute to the destruction of a unit. Finally, if a unit is damaged but not destroyed during its opponent's turn, it recovers all damage at allied turn start.",
     "synonyms": ["assault", "assaults", "assaulted"]
   },
   {
   "name": "Assassinate X",
-  "description": "Assault X, bypassing protection and invisibility.",
+  "helptext": "Assault X, bypassing protection and invisibility.",
   "synonyms": ["assassinate", "assassinates", "assassinated", "assassination", "assassinations"]
   },
   {
   "name": "Seize",
-  "description": "Move a unit to its opponent's battlefield.",
+  "helptext": "Move a unit to its opponent's battlefield.",
   "synonyms": ["seize", "seizes", "seized"]
   },
   {
-    "name": "Toughness X",
-    "description": "A unit's power plus its armor.",
-    "synonyms": ["toughness"]
+    "name": "Toughness",
+    "helptext": "A unit's power plus its armor."
   },
   {
     "name": "Armor",
-    "description": "Increases a unit's resistance to assault."
+    "helptext": "Increases a unit's resistance to assault."
   },
   {
     "name": "Overkill X",
-    "description": "Triggers when dealing X or more excess damage.",
+    "helptext": "Triggers when dealing X or more excess damage.",
     "synonyms": ["overkill"]
   },
   {
     "name": "Haste",
-    "description": "The card can be tapped on the turn it is played.",
+    "helptext": "The card can be tapped on the turn it is played.",
     "synonyms": ["Hasten", "Hastened"]
   },
   {
     "name": "Engine",
-    "description": "The card may be untapped at allied turn start."
+    "helptext": "The card may be untapped at allied turn start."
   },
   {
     "name": "Summon",
-    "description": "Move a card to the battlefield without playing it.",
+    "helptext": "Move a card to the battlefield without playing it.",
     "synonyms": ["Summons", "Summoned"]
   },
   {
     "name": "Create",
-    "description": "Introduce a card to the game."
+    "helptext": "Introduce a card to the game."
   },
   {
     "name": "Disloyal",
-    "description": "The card is played to your opponent's battlefield.",
+    "helptext": "The card is played to your opponent's battlefield.",
     "synonym": ["disloyally"]
   },
   {
     "name": "Chaos X",
-    "description": "Triggers if there are at least X unique mana types among common and allied mana dice.",
+    "helptext": "Triggers if there are at least X unique mana types among common and allied mana dice.",
     "synonyms": ["Chaos"]
   },
   {
     "name": "Paired",
-    "description": "Triggers if you control another copy of this card."
+    "helptext": "Triggers if you control another copy of this card."
   },
   {
     "name": "Echo",
-    "description": "At round 3, before drawing cards, move this card from your graveyard to the top of your deck."
+    "helptext": "At round 3, before drawing cards, move this card from your graveyard to the top of your deck."
   },
   {
     "name": "Imbibe",
-    "description": "Triggers whenever a Liquor card is equipped."
+    "helptext": "Triggers whenever a Liquor card is equipped."
   },
   {
   "name": "Tall",
-  "description": "Counters on this unit contribute towards its power."
+  "helptext": "Counters on this unit contribute towards its power."
 },
   {
     "name": "Devour",
-    "description": "Destroy a unit and gain counters equal to its power."
+    "helptext": "Destroy a unit and gain counters equal to its power.",
+    "glossary": ""
   },
 
   {
     "name": "Plunder X",
-    "description": "Gain X points when the unit is destroyed.",
+    "helptext": "Gain X points when the unit is destroyed.",
     "synonyms": ["plunder"]
   },
   {
     "name": "Harmony",
-    "description": "Triggers whenever you play or summon a unit with a unique racial category."
+    "helptext": "Triggers whenever a unit with a unique racial category enters your side of the battlefield."
   },
   {
     "name": "Diversity X",
-    "description": "Triggers when you control X unique racial categories.",
+    "helptext": "Triggers when you control X unique racial categories.",
     "synonyms": ["diversity"]
   },
   {
-    "name": "Devotion",
-    "description": "Triggers if your starting deck contains no unaffiliated cards."
-  },
-  {
-    "name": "Veteran",
-    "description": "Increase this unit's power at the start of the second and third round."
-  },
-  {
     "name": "Purify",
-    "description": "Remove all statuses from a unit.",
+    "helptext": "Remove all statuses from a card.",
+    "glossary": "To purify a card means to remove all statuses.",
     "synonyms": ["purifies", "purified"]
   },
   {
     "name": "Locked",
-    "description": "Status that disables all of a card's abilities.",
+    "helptext": "Status that disables all of a card's abilities, except statuses.",
     "synonyms": ["lock", "locks"]
   },
   {
     "name": "Poison",
-    "description": "Status that destroys a unit if inflicted a second time."
+    "helptext": "Status that destroys a unit if inflicted twice.",
+    "glossary": "Poison is a status that has no effect when inflicted once, but destroys the unit when inflicted a second time."
   },
   {
     "name": "Doomed",
-    "description": "Status that banishes a card when it leaves the battlefield."
+    "helptext": "Status that banishes this card when it leaves the battlefield.",
+    "glossary": "Doomed is a status that banishes the card when it leaves the battlefield for any reason."
   },
   {
     "name": "Bounty X",
-    "description": "Status that lets your opponent spawn X mana of any colors when the unit is destroyed.",
+    "helptext": "Status that rewards the opponent when this card leaves the battlefield.",
+    "glossary": "Bounty is a status that can be assigned to a card multiple times. When a card with bounty X leaves the battlefield, its opponent gains X points.",
     "synonyms": ["bounty"]
   },
   {
     "name": "Stalwart",
-    "description": "At round end, units with this status are purified instead of destroyed. Equipment is also destroyed."
+    "helptext": "Cards with this status are purified instead of destroyed at round end.",
+    "glossary": "Stalwart is a status that prevents a card from being destroyed at the end of the round. The card is purified instead, meaning that all statuses (including stalwart) are removed. Equipment on stalwart cards is destroyed at round end, unless the equipment is also stalwart."
   },
   {
     "name": "Protector",
-    "description": "Status that prevents adjacent units from being targeted by their opponent. A protector cannot be protected.",
+    "helptext": "Status that prevents adjacent units from being targeted by their opponent. A protector cannot be protected.",
+    "glossary": "Protector is a status that prevents adjacent cards from being targeted by your opponent. Protected units can still be targeted by “assassinate” abilities.",
     "synonyms": ["Protector", "Protection", "Protected"]
   },
   {
     "name": "Invisible",
-    "description": "Status that prevents the unit from being targeted by the opponent (except purify)."
+    "helptext": "Status that prevents the unit from being targeted by the opponent (except purify).",
+    "glossary": "Invisible is a status that prevents a card from being targeted by your opponent's card abilities. Invisible units can still be targeted by “assassinate” and “purify” abilities."
   },
   {
     "name": "Immune",
-    "description": "Status that prevents receiving additional statuses."
+    "helptext": "Status that prevents receiving additional statuses.",
+    "glossary": "Immune is a status that prevents a card from receiving additional statuses. This status prevents both harmful status effects (such as poison or lock) and beneficial status effects (such as stalwart) from being applied. It's primary use is to defend allied units from harmful statuses."
   }
 ]

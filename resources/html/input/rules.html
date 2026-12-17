@@ -9,7 +9,7 @@
 
 <ul>
     <li>Each card must be from the chosen faction, or be unaffiliated (factionless).</li>
-    <li>The total provision cost of the chosen cards may not exceed 130.</li>
+    <li>The total provision cost of the chosen cards may not exceed 140.</li>
     <li>The deck may not contain more than 1 leader card.</li>
     <li>The deck may not contain more than 1 copy of each rare or legendary card.</li>
     <li>The deck may not contain more than 2 copies of each common card.</li>
@@ -17,8 +17,8 @@
 
 <p>Every card has a provision cost, which is displayed in the lower right corner of each card. Provision cost roughly
     determines how many points the card will play for. Importantly, the total provision cost of all cards in a deck
-    cannot exceed 130. The ideal deck contains exactly 30 cards and 130 provisions. Although it is possible to exceed 30
-    cards or go under 130 provisions, this is seldom advisable.</p>
+    cannot exceed 140. The ideal deck contains exactly 30 cards and 130 provisions. Although it is possible to exceed 30
+    cards or go under 140 provisions, this is seldom advisable.</p>
 
 <p>Once you have a deck that meets these requirements, you are ready to play the game.</p>
 
@@ -72,19 +72,50 @@
         <div style="display:flex; align-items: center;">
             <div><p>Emplacement cards are distinguished by a castle icon in the upper left corner. They
                 are played to the battlefield, but do not have a power score.</p>
-                <p>Although they are similar to units, they
-                    are more difficult to remove from the battlefield, because few cards have the "destroy emplacement"
-                    ability.</p>
+                <p>Although they are similar to units, they are more difficult to remove from the battlefield, because
+                    few cards have the "destroy emplacement" ability.</p>
                 <p>Emplacements have two main subcategories: Land, and Location — but not all emplacements fall into
                     either of these categories. Land cards generate mana over time, while Location cards possess the
-                    "stalwart"
-                    property, allowing them to remain on the battlefield after the end of the round.</p>
+                    "stalwart" property, allowing them to remain on the battlefield after the end of the round.</p>
                 <p>An example of an emplacement card is displayed on the right.</p></div>
             <img src="images/draculas_castle.png" alt="Dracula's Castle" class="databaseImage"/>
         </div>
     </li>
 </ul>
 
+<h2>Mana</h2>
+<p>Mana is represented by a special six-sided die, with colored icons for each element. During the game, the types of
+    mana available affect which abilities may be activated.</p>
+
+<p>There are six types of mana:</p>
+<ul>
+    <li>Fire, indicated by a flame icon: <img src="/images/mana/fire.png" alt="flame icon" class="manaImage"></li>
+    <li>Water, indicated by a water drop icon: <img src="/images/mana/water.png" alt="water drop icon"
+                                                    class="manaImage"></li>
+    <li>Earth, indicated by a leaf icon: <img src="/images/mana/earth.png" alt="leaf icon" class="manaImage"></li>
+    <li>Storm, indicated by a lightning bolt icon: <img src="/images/mana/air.png" alt="lightning bolt icon"
+                                                        class="manaImage"></li>
+    <li>Light, indicated by a sun icon: <img src="/images/mana/light.png" alt="sun icon" class="manaImage"></li>
+    <li>Dark, indicated by a moon icon: <img src="/images/mana/dark.png" alt="moon icon" class="manaImage"></li>
+</ul>
+
+<p>Mana dice are either owned by a specific player or neutral. Each player's available mana is based on their personal
+    pool plus the neutral pool. The game starts with each player owning three mana dice plus three neutral mana dice,
+    with each player having access to six of the nine total mana dice.</p>
+
+<p>Players interact with mana dice in one of two ways:</p>
+<ul>
+    <li>A player can <b>spawn</b> mana of a specific type by taking a common or allied mana die of their choice and
+        turning it to a specific face. This is usually done to prepare “expend” card abilities.
+    </li>
+    <li>A player can <b>expend</b> mana of a specific type by taking a common or allied mana die of that type and
+        rerolling it. Even if it comes back to the same face it was originally, it counts as having expended the mana.
+        Expending mana is the inverse of spawning mana, and is required for many card abilities.
+    </li>
+</ul>
+
+<p>Mana dice persist from round to round. Players can set their personal mana dice to any color they wish at the start
+    of the game, but neutral mana dice are rolled randomly.</p>
 
 <h2>Starting the Game</h2>
 <p>At the start of the game, all 30 cards are in deck and the battlefield and graveyard are empty. To begin the game,
@@ -152,29 +183,6 @@
     <li>If round three is drawn, the game is a draw.</li>
 </ul>
 
-<h2>Mana</h2>
-<p>Mana is represented by a special six-sided die, with colored icons for each element. During the game, the types of
-    mana available affect which abilities may be activated.</p>
-
-<p>There are six types of mana:</p>
-<ul>
-    <li>Fire (Red flame)</li>
-    <li>Water (Blue water drop)</li>
-    <li>Earth (Green leaf)</li>
-    <li>Air (Aqua lightning bolt)</li>
-    <li>Light (Yellow sun)</li>
-    <li>Dark (Purple moon)</li>
-</ul>
-
-<p>Mana dice are either owned by a specific player or neutral. Each player's available mana is based on their personal
-    pool plus the neutral pool. The game starts with each player owning three mana dice plus three neutral mana dice,
-    with each player having access to six of the nine total mana dice. Players spawn (gain) mana by setting a die to a
-    specific
-    face, and expend mana by rerolling mana of a specific face.</p>
-
-<p>Mana dice persist from round to round. Players can set their personal mana dice to any color they wish at the start
-    of the game, but neutral mana dice are rolled randomly.</p>
-
 <h2>Clarifications</h2>
 <p>The battlefield has a specific structure, which makes the relationships between cards readily apparent to all
     players.</p>
@@ -238,3 +246,4 @@
             cannot target invisible or protected units.</p>
     </li>
 </ul>
+<p>For an exhaustive list of all keywords used by the game, please visit the {{pages.glossary}}.</p>
