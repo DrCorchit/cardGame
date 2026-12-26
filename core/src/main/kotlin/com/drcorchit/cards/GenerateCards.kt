@@ -35,6 +35,10 @@ class GenerateCards : ApplicationAdapter() {
         return CyberpunkMain.getCreditCount(card)
     }
 
+    fun getBackCount(card: Drawable): Int {
+        return 1
+    }
+
     override fun create() {
         //Load the batch
         Draw.batch
@@ -50,7 +54,7 @@ class GenerateCards : ApplicationAdapter() {
         card.updateGraphic()
         card.draw()
         Draw.batch.end()
-        screenshot(card, getCyberpunkCount(card))
+        screenshot(card, getBackCount(card))
 
         val percent = (index + 1) * 100f / cards.size
         println("%.1f%% complete - %s".format(percent, card.name))

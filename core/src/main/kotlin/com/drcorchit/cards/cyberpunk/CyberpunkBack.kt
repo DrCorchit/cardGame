@@ -10,14 +10,10 @@ import com.drcorchit.cards.graphics.Textures
 import com.drcorchit.cards.graphics.Textures.asSprite
 import com.drcorchit.justice.utils.StringUtils.normalize
 
-object CyberpunkCreditBack : Drawable {
-
-    override val name = "Credit Back"
-
-    val ccFront = Textures.ccFront.asSprite()
+class CyberpunkBack(override val name: String, val sprite: AnimatedSprite) : Drawable {
 
     override fun draw() {
-        ccFront.draw(Draw.batch, BORDER, BORDER, W, H)
+        sprite.draw(Draw.batch, BORDER, BORDER, W, H)
     }
 
     override fun updateGraphic(): AnimatedSprite? {
@@ -26,7 +22,14 @@ object CyberpunkCreditBack : Drawable {
     }
 
     override val outputLocation =
-        "output/images/temporary/cyberpunk/credits/${name.normalize()}.png"
+        "resources/images/temporary/cyberpunk/backs/${name.normalize()}.png"
 
     override val multiplicity = 1
+
+    companion object {
+        val creditBack = CyberpunkBack("credit_back", Textures.ccBack.asSprite())
+        val outfitBack = CyberpunkBack("outfit_back", Textures.outfitBack.asSprite())
+
+        val backs = listOf(creditBack, outfitBack)
+    }
 }

@@ -4,11 +4,6 @@ import com.badlogic.gdx.ApplicationAdapter
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.Input
 import com.badlogic.gdx.scenes.scene2d.Stage
-import com.drcorchit.cards.cyberpunk.CyberpunkCard
-import com.drcorchit.cards.cyberpunk.CyberpunkCards
-import com.drcorchit.cards.cyberpunk.CyberpunkCredit
-import com.drcorchit.cards.cyberpunk.CyberpunkCreditBack
-import com.drcorchit.cards.cyberpunk.StatBox
 import com.drcorchit.cards.space.SpaceCard2LargeWindow.Companion.cardbacks
 import com.drcorchit.cards.space.SpaceCard2LargeWindow.Companion.disasters
 import com.drcorchit.cards.fantasy.*

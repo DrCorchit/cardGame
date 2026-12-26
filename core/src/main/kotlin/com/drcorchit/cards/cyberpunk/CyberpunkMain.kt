@@ -13,7 +13,8 @@ class CyberpunkMain : ApplicationAdapter() {
     companion object {
         val cyberpunkCards by lazy { CyberpunkCards.baseSetv2.cards }
         val cyberpunkCredits by lazy { CyberpunkCredit.credits2 }
-        val cards by lazy { cyberpunkCards }
+        val cyberpunkBacks by lazy { CyberpunkBack.backs }
+        val cards by lazy { cyberpunkBacks }
 
         fun getCount(card: CyberpunkCard): Int {
             return if (card.cost == 100) 2 else 1
