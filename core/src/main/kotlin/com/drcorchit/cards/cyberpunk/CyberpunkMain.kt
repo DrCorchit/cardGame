@@ -10,9 +10,19 @@ import com.drcorchit.cards.graphics.Draw
 import com.drcorchit.justice.utils.math.MathUtils
 
 class CyberpunkMain : ApplicationAdapter() {
-    val cyberpunkCards by lazy { CyberpunkCards.baseSetv2.cards }
-    val cyberpunkCredits by lazy { CyberpunkCredit.credits2 + listOf(CyberpunkCreditBack) }
-    val cards by lazy { cyberpunkCards }
+    companion object {
+        val cyberpunkCards by lazy { CyberpunkCards.baseSetv2.cards }
+        val cyberpunkCredits by lazy { CyberpunkCredit.credits2 }
+        val cards by lazy { cyberpunkCards }
+
+        fun getCount(card: CyberpunkCard): Int {
+            return if (card.cost == 100) 2 else 1
+        }
+
+        fun getCreditCount(card: CyberpunkCredit): Int {
+            return if (card.amount <= 300) 8 * 2 else 8 * 1
+        }
+    }
 
     var index = 0
     val stage by lazy { Stage() }

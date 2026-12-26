@@ -5,15 +5,16 @@ class StatBox(card: CyberpunkCard) {
     val hash = card.rizz * 1000 + card.chic * 100 + card.glam * 10 + card.pizzazz
     val desiredCount = let {
         val stats = card.stats.values.filter { it > 0 }
-        if (stats.size == 1) 1
-        else if (stats.size == 4) {
-            if (stats[0] == 2) 2
-            else 4
-        } else if (stats.size == 2) {
-            if (stats[0] == stats[1]) {
+        when (stats.size) {
+            1 -> 1
+            2 -> if (stats[0] == stats[1]) {
                 if (stats[0] == 3) 1 else 2
             } else 1
-        } else -1
+
+            3 -> 1
+            4 -> 4
+            else -> -1
+        }
     }
 
     override fun equals(other: Any?): Boolean {

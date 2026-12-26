@@ -41,7 +41,7 @@ class CyberpunkCard(
     private var image: AnimatedSprite? = null
 
     override val outputLocation =
-        "output/images/temporary/cyberpunk/cards/${name.normalize()}.png"
+        "resources/images/temporary/cyberpunk/cards/${name.normalize()}.png"
 
     override val multiplicity = 1
 
@@ -77,7 +77,7 @@ class CyberpunkCard(
 
         val effectX = BORDER + 300f
         val effectY = textY
-        val effectW = 370f
+        val effectW = 350f
     }
 
     override fun draw() {
@@ -106,7 +106,7 @@ class CyberpunkCard(
         }
 
         if (effect != null) {
-            Draw.drawText(effectX, effectY, Fonts.nameFont3b, effect, effectW, Compass.SOUTHEAST, textColor)
+            Draw.drawText(effectX, effectY, Fonts.nameFont3, effect, effectW, Compass.SOUTHEAST, textColor)
         }
     }
 

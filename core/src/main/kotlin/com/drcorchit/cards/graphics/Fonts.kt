@@ -63,7 +63,6 @@ object Fonts {
 
     val costFont3 = initFontSize("tulpen_one.ttf", 64)
     val nameFont3 = initFontSize("tulpen_one.ttf", 48)
-    val nameFont3b = initFontSize("tulpen_one.ttf", 48)
 
     val statsFont3 = initFontSize("syne_mono.ttf", 32)
     val categoryFont3 = initFontSize("syne_mono.ttf", 42)

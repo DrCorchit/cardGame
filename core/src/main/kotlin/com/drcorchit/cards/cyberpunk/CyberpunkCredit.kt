@@ -33,7 +33,7 @@ class CyberpunkCredit(override val name: String, val amount: Int, override val m
 
 
     override val outputLocation =
-        "output/images/temporary/cyberpunk/credits/${name.normalize()}.png"
+        "resources/images/temporary/cyberpunk/credits/${name.normalize()}.png"
 
     companion object {
         val credits = listOf(

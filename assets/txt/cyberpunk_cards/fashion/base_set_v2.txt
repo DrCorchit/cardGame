@@ -1,6 +1,6 @@
 #Belt
-Leather Belt: Belt 100$ 1010 | You can switch your store to "Rizz Alert" before a fashion fight.
-Studded Leather Belt: Belt 100$ 1010 | You can switch your store to "Glam On" before a fashion fight.
+Leather Belt: Belt 100$ 1010 | You can switch your store to Rizz Alert before a fashion fight at your chosen store.
+Studded Leather Belt: Belt 100$ 1010 | You can switch your store to Glam On before a fashion fight at your chosen store.
 Red Sequin Belt: Belt 200$ 1200
 Italian Designer Belt: Belt 200$ 2100
 Tiger Striped Belt: Belt 300$ 2002
@@ -9,38 +9,40 @@ Disco Belt: Belt 300$ 0202
 Golden Belt: Belt 300$ 2020
 
 #Pants
-Pleated Skirt: Bottom 100$ 0101 | You can switch your store to "Chicafe" before a fashion fight.
-Blue Jeans: Bottom 100$ 0101 | You can switch your store to "Pizzazz Planet" before a fashion fight.
+Pleated Skirt: Bottom 100$ 0101 | You can switch your store to Chicafe before a fashion fight at your chosen store.
+Destroyed Jeans: Bottom 100$ 0101 | You can switch your store to Pizzazz Planet before a fashion fight at your chosen store.
 Miniskirt: Bottom 200$ 2001
 Leather Pants: Bottom 200$ 2010
-Tiger Striped Pants: Bottom 400$ 0023 | +1 Pizzazz if paired with "Tiger Striped Suit"
-Leopard Print Shorts: Bottom 400$ 0032 | +1 Glam if paired with "Leopard Print Top"
-Disco Suit Pants: Bottom 400$ 2300 | +1 Chic if paired with "Disco Suit Top"
-Golden Suit Pants: Bottom 400$ 3200 | +1 Rizz if paired with "Golden Suit Top"
+Tiger Striped Pants: Bottom 400$ 0023 | +1 Pizzazz if paired with "Tiger Striped Suit" at the Metron Gala.
+Leopard Print Shorts: Bottom 400$ 0032 | +1 Glam if paired with "Leopard Print Top" at the Metron Gala.
+Disco Suit Pants: Bottom 400$ 2300 | +1 Chic if paired with "Disco Suit Top" at the Metron Gala.
+Golden Suit Pants: Bottom 400$ 3200 | +1 Rizz if paired with "Golden Suit Top" at the Metron Gala.
+Cowgirl Chaps: Bottom 500$ 0222 | +4 Pizzazz if paired with "Cowgirl Boots" at the Metron Gala.
+Neon Miniskirt: Bottom 500$ 2220 | +4 Chic if paired with "Halter Top" at the Metron Gala.
 
 #Eyewear
-Sleek Glasses: Eyewear 100$ 1100 | Draw 1 extra card when shopping at "Rizz Alert".
-Wraparound Sunglasses: Eyewear 100$ 1100 | Draw 1 extra card when shopping at "Chicafe".
+Sleek Glasses: Eyewear 100$ 1100 | Whenever you move to Rizz Alert, deal one extra card there.
+Wraparound Sunglasses: Eyewear 100$ 1100 | Whenever you move to Chicafe, deal one extra card there.
 Aviator Sunglasses: Eyewear 200$ 0210
 Italian Designer Sunglasses: Eyewear 200$ 0201
 Golden Sunglasses: Eyewear 300$ 2200
 Star Glasses: Eyewear 300$ 0022
-Welding Goggles: Eyewear 400$ 0203 | Keep your Chic at the Metron Gala, even if it's your lowest stat.
-Disco Visor: Eyewear 400$ 0302 | Keep your Pizzazz at the Metron Gala, even if it's your lowest stat.
+Welding Goggles: Eyewear 400$ 0203 | Keep your Glam, if it's your lowest stat at the Metron Gala.
+Disco Visor: Eyewear 400$ 0302 | Keep your Rizz, if it's your lowest stat at the Metron Gala.
 
 #Footwear
-Chucks: Footwear 100$ 1001 | During fashion fights at "Pizzazz Planet", roll twice and use the higher number.
-Kitten Heels: Footwear 100$ 1001 | During fashion fights at "Rizz Alert", roll twice and use the higher number.
+Kitten Heels: Footwear 100$ 0110 | During fashion fights at Glam On, roll twice and use the higher number.
+Chucks: Footwear 100$ 0110 | During fashion fights at Chicafe, roll twice and use the higher number.
 Ankle Strap Sandals: Footwear 200$ 0021
 Cowgirl Boots: Footwear 200$ 0012
 Platform Boots: Footwear 300$ 0202
 Stiletto Heels: Footwear 300$ 2020
-Gogo Boots: Footwear 400$ 2030 | Keep your Rizz at the Metron Gala, even if it's your lowest stat.
-Thigh High Boots: Footwear 400$ 3020 | Keep your Glam at the Metron Gala, even if it's your lowest stat.
+Gogo Boots: Footwear 400$ 2030 | Keep your Pizzazz, if it's your lowest stat at the Metron Gala.
+Thigh High Boots: Footwear 400$ 3020 | Keep your Chic, if it's your lowest stat at the Metron Gala.
 
 #Handbag
-Checkered Handbag: Handbag 100$ 0011 | Draw 1 extra card when shopping at "Pizzazz Planet".
-Leather Handbag: Handbag 100$ 0011 | Draw 1 extra card when shopping at "Glam On".
+Checkered Handbag: Handbag 100$ 0011 | Whenever you move to Pizzazz Planet, deal one extra card there.
+Leather Handbag: Handbag 100$ 0011 | Whenever you move to Glam On, deal one extra card there.
 Red Sequin Handbag: Handbag 200$ 0120
 Italian Designer Handbag: Handbag 200$ 1020
 Tiger Striped Handbag: Handbag 300$ 2002
@@ -59,8 +61,8 @@ Golden Necklace: Jewelry 500$ 2222 | +20% Chic (Rounded down)
 Golden Tiara: Jewelry 500$ 2222 | +20% Rizz (Rounded down)
 
 #Scarf
-Checkered Scarf: Scarf 100$ 0110 | During fashion fights at "Glam On", roll twice and use the higher number.
-Red Wool Scarf: Scarf 100$ 0110 | During fashion fights at "Chicafe", roll twice and use the higher number.
+Checkered Scarf: Scarf 100$ 1001 | During fashion fights at Pizzazz Planet, roll twice and use the higher number.
+Red Wool Scarf: Scarf 100$ 1001 | During fashion fights at Rizz Alert, roll twice and use the higher number.
 Glitter Scarf: Scarf 200$ 0102
 Italian Designer Scarf: Scarf 200$ 1002
 Tiger Striped Scarf: Scarf 300$ 0004
@@ -73,7 +75,9 @@ Plaid Blouse: Top 200$ 0003
 Hoodie: Top 200$ 0030
 Halter Top: Top 200$ 0300
 Leather Jacket: Top 200$ 3000
-Tiger Striped Suit: Top 500$ 0006 | +1 Pizzazz for each "Tiger Striped" item.
-Leopard Print Top: Top 500$ 0060 | +1 Glam for each "Leopard Print" item.
-Disco Suit Top: Top 500$ 0600 | +1 Chic for each "Disco" item.
-Golden Suit Top: Top 500$ 6000 | +1 Rizz for each "Golden" item. (Except jewelry)
+Tiger Striped Suit: Top 500$ 0006 | +1 Pizzazz for each "Tiger Striped" item at the Metron Gala.
+Leopard Print Top: Top 500$ 0060 | +1 Glam for each "Leopard Print" item at the Metron Gala.
+Disco Suit Top: Top 500$ 0600 | +1 Chic for each "Disco" item at the Metron Gala.
+Golden Suit Top: Top 500$ 6000 | +1 Rizz for each "Golden" item at the Metron Gala. (Except jewelry)
+Zebra Blouse: Top 500$ 2022 | +4 Glam if paired with "Miniskirt" at the Metron Gala.
+Italian Designer Blouse: Top 500$ 2202 | +3 Rizz for each "Italian Designer" item at the Metron Gala.
