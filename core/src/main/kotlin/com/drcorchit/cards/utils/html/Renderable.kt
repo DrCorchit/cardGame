@@ -7,19 +7,7 @@ interface Renderable {
 
     fun render(): String
 
-    fun wrap(tag: String): HtmlObject {
-        return HtmlObject(tag).withContent(this)
-    }
-
-    fun asContent(): HtmlContent {
-        return HtmlContent().withContent(this)
-    }
-
     companion object {
-        val wrapInParagraph: (JsonPrimitive) -> Renderable = {
-            HtmlObject("p").withContent(it.asString)
-        }
-
         val leaveAsString: (JsonPrimitive) -> Renderable = {
             HtmlString(it.asString)
         }

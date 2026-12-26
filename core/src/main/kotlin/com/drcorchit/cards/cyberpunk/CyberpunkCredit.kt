@@ -44,6 +44,14 @@ class CyberpunkCredit(override val name: String, val amount: Int, override val m
             CyberpunkCredit("New Credit Card", 700, 1)
         )
 
+        val credits2 = listOf(
+            CyberpunkCredit("Spare Change", 100, 2),
+            CyberpunkCredit("Gift Card", 200, 2),
+            CyberpunkCredit("Payday", 300, 2),
+            CyberpunkCredit("Tax Refund", 400, 1),
+            CyberpunkCredit("New Credit Card", 500, 1)
+        )
+
         val ccBack = Textures.ccBack.asSprite()
 
         val centerX = BORDER + W / 2

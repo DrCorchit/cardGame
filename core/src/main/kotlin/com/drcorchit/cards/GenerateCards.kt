@@ -19,7 +19,7 @@ import java.util.zip.Deflater
 class GenerateCards : ApplicationAdapter() {
     var index = 0
 
-    val cards by lazy { Main.cards }
+    val cards by lazy { Main.fantasyCards }
 
     override fun create() {
         //Load the batch

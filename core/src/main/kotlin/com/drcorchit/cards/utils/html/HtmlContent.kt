@@ -7,10 +7,6 @@ class HtmlContent : Renderable {
 		return content.isNotEmpty()
 	}
 
-	override fun asContent(): HtmlContent {
-		return this
-	}
-
 	fun withAll(html: Iterable<Renderable>): HtmlContent {
 		content.addAll(html)
 		return this

@@ -29,7 +29,7 @@ import java.io.File
 class Main : ApplicationAdapter() {
     var index = 0
     val stage by lazy { Stage() }
-    val card get() = cards[index]
+    val card get() = fantasyCards[index]
     val actor by lazy { CardActor(card) }
 
     companion object {
@@ -47,18 +47,10 @@ class Main : ApplicationAdapter() {
             SpaceCards.cards + disasters + cardbacks
         }
 
-        val cyberpunkCards by lazy { CyberpunkCards.baseSet.cards }
-        val cyberpunkCredits by lazy { CyberpunkCredit.credits + listOf(CyberpunkCreditBack) }
-
-        val fantasyCards by lazy { FantasyCards.expac1.cards }
-
-        //ALL fantasy cards, including expansions and tokens
-        val allFantasyCards by lazy { FantasyCards.baseSet.cards + FantasyCards.expac1.cards + FantasyCards.tokens.cards }
-
-        val cards by lazy { FantasyCards.baseSet2.cards }
+        val fantasyCards by lazy { FantasyCards.baseSet2.cards }
 
         val cardPages by lazy {
-            cards.associate {
+            fantasyCards.associate {
                 it.name.normalize() to CardPage(it)
             }
         }
@@ -67,14 +59,14 @@ class Main : ApplicationAdapter() {
             return cardPages[card.name.normalize()]!!
         }
 
-        val cardsByName by lazy { cards.associateBy { it.name } }
+        val cardsByName by lazy { fantasyCards.associateBy { it.name } }
         val cardCounts by lazy {
-            val counts = cards.associateWith {
+            val counts = fantasyCards.associateWith {
                 if (it.isToken && it.rarity == Rarity.Common) 9
                 else if (it.rarity == Rarity.Common) 2
                 else 1
             }.toMutableMap()
-            cards.forEach {
+            fantasyCards.forEach {
                 try {
                     it.extraCards.forEach { pair ->
                         val key = cardsByName[pair.key]!!
@@ -105,7 +97,7 @@ class Main : ApplicationAdapter() {
         stage.addActor(actor)
 
         //card sanity checks
-        runSanityChecks(cards)
+        runSanityChecks(fantasyCards)
         //runSanityChecks2(SpaceCards.cards)
         //runSanityChecks3(CyberpunkCards.baseSet.cards)
         card.updateGraphic()
@@ -121,17 +113,6 @@ class Main : ApplicationAdapter() {
             }
         val total = cards.sumOf { it.count }
         println("Unique: ${cards.size} Total: $total")
-    }
-
-    fun runSanityChecks3(cards: List<CyberpunkCard>) {
-        val stats = cards.groupBy { StatBox(it) }.mapValues { it.value.size }
-        stats.forEach { (box, count) ->
-            if (count != box.desiredCount) {
-                println("Incorrect Stat Count: ${box.hash} (expected ${box.desiredCount}, got $count)")
-            }
-        }
-        //val statsStr = stats.entries.joinToString("\n") { "${it.key}: ${it.value}" }
-        //println("Stats count: \n$statsStr")
     }
 
     fun runSanityChecks(cards: List<FantasyCard>) {
@@ -277,16 +258,16 @@ class Main : ApplicationAdapter() {
 
     override fun render() {
         fun advanceBy(amount: Int) {
-            index = MathUtils.modulus(index + amount, cards.size)
+            index = MathUtils.modulus(index + amount, fantasyCards.size)
             card.updateGraphic()
         }
 
         fun nextUnapproved() {
             val initialIndex = index
             var counter = 0
-            val counterMaxValue = cards.size
+            val counterMaxValue = fantasyCards.size
             while (counter++ < counterMaxValue && approvedCards.contains(card)) {
-                index = MathUtils.modulus(index + 1, cards.size)
+                index = MathUtils.modulus(index + 1, fantasyCards.size)
             }
             //No unapproved cards
             if (counter == counterMaxValue) {
@@ -313,7 +294,7 @@ class Main : ApplicationAdapter() {
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE)) actor.drawable.updateGraphic()
 
-        actor.drawable = cards[index]
+        actor.drawable = fantasyCards[index]
 
         Draw.batch.begin()
         stage.draw()

@@ -25,12 +25,12 @@ interface HasProperties {
 	fun getProperty(property: String): Any?
 
 	companion object {
-		fun convertToString(temp: Any, name: String?): String {
-			return when (temp) {
-				is HtmlFile -> temp.linkTo(name ?: temp.title).render()
-				is Subsection -> temp.linkTo(name ?: temp.title).render()
-                is HtmlObject -> temp.render()
-				else -> temp.toString()
+		fun convertToString(obj: Any, text: String?): String {
+			return when (obj) {
+				is HtmlFile -> obj.linkTo(text ?: obj.title).render()
+				is Subsection -> obj.linkTo(text ?: obj.title).render()
+                is HtmlObject -> obj.render()
+				else -> obj.toString()
 			}
 		}
 	}

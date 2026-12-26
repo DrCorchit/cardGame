@@ -10,7 +10,7 @@ class CyberpunkCards(path: String) {
         val nameRegex = "(?<name>.+)"
         val categoryRegex = "(?<category>\\w+)"
         val costRegex = "(?<cost>\\d+)"
-        val statsRegex = "(?<rizz>\\d+), (?<chic>\\d+), (?<glam>\\d+), (?<pizzazz>\\d+)"
+        val statsRegex = "(?<rizz>\\d)(?<chic>\\d)(?<glam>\\d)(?<pizzazz>\\d)"
         val effectRegex = "(?<effect>.+)"
 
         val regex =
@@ -41,18 +41,16 @@ class CyberpunkCards(path: String) {
             }
         }
 
-        val baseSet by lazy { CyberpunkCards("assets/txt/cyberpunk_cards/fashion") }
+        val baseSetv1 by lazy { CyberpunkCards("assets/txt/cyberpunk_cards/fashion/base_set_v1.txt") }
+        val baseSetv2 by lazy { CyberpunkCards("assets/txt/cyberpunk_cards/fashion/base_set_v2.txt") }
 
         @JvmStatic
         fun readFrom(filename: String): List<CyberpunkCard> {
-            return File(filename).listFiles()!!
-                .flatMap { file ->
+            return File(filename).let { file ->
                     if (file.extension.equals("txt", true)) {
                         file.readLines().mapNotNull { parse(it) }
                     } else listOf()
                 }
         }
     }
-
-
 }

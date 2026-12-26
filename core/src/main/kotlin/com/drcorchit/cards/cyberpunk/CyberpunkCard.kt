@@ -92,10 +92,10 @@ class CyberpunkCard(
         Draw.drawText(categoryX, categoryY, Fonts.nameFont3, category.displayName, 1000f, Compass.CENTER, textColor)
 
         //Name
-        Draw.drawText(nameX, nameY, Fonts.categoryFont3, name, 1000f, Compass.CENTER, textColor)
+        //Draw.drawText(nameX, nameY, Fonts.categoryFont3, name, 1000f, Compass.CENTER, textColor)
+        Draw.drawText(nameX, nameY, Fonts.nameFont3, name, 1000f, Compass.CENTER, textColor)
 
         divider.draw(batch, dividerX, dividerY, dividerW, dividerH)
-
 
         //Stats
         val x = textX
@@ -106,7 +106,7 @@ class CyberpunkCard(
         }
 
         if (effect != null) {
-            Draw.drawText(effectX, effectY, monoFont, effect, effectW, Compass.SOUTHEAST, textColor)
+            Draw.drawText(effectX, effectY, Fonts.nameFont3b, effect, effectW, Compass.SOUTHEAST, textColor)
         }
     }
 
