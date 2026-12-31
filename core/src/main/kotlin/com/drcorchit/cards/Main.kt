@@ -29,8 +29,6 @@ class Main : ApplicationAdapter() {
     companion object {
         private val logger = Logger.getLogger(Main::class.java)
 
-        //was 750x1050
-        //was 1000x1400
         const val BORDER = 36f
         const val IMAGE_W = 822
         const val IMAGE_H = 1122

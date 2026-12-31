@@ -3,9 +3,7 @@ package com.drcorchit.cards.cyberpunk
 import com.badlogic.gdx.files.FileHandle
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.Texture
-import com.drcorchit.cards.Main.Companion.BORDER
-import com.drcorchit.cards.Main.Companion.H
-import com.drcorchit.cards.Main.Companion.W
+import com.drcorchit.cards.Main
 import com.drcorchit.cards.graphics.*
 import com.drcorchit.cards.graphics.Draw.batch
 import com.drcorchit.cards.graphics.Textures.asSprite
@@ -52,8 +50,15 @@ class CyberpunkCard(
         val textColor = Color(.85f, .85f, .85f, 1f)
         val monoFont = Fonts.statsFont3
 
+        //Min border = 36
+        const val BORDER = 48f
+        const val IMAGE_W = Main.IMAGE_W
+        const val IMAGE_H = Main.IMAGE_H
+        const val W = IMAGE_W - (BORDER * 2)
+        const val H = IMAGE_H - (BORDER * 2)
+
         val imageX = BORDER + (W / 2f)
-        val imageY = BORDER + 950f
+        val imageY = 986f
         val imageW = 650f
         val imageH = 600f
 
@@ -61,7 +66,7 @@ class CyberpunkCard(
         val costY = BORDER + H - 95f
 
         val categoryX = BORDER + (W / 2f)
-        val categoryY = BORDER + 955f
+        val categoryY = (H + BORDER) - 95
 
         val nameX = BORDER + W / 2f
         val nameY = BORDER + 290f
