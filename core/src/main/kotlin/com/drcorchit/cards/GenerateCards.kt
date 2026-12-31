@@ -28,7 +28,7 @@ class GenerateCards : ApplicationAdapter() {
     }
 
     fun getCyberpunkCount(card: CyberpunkCard): Int {
-        return CyberpunkMain.getCount(card)
+        return card.count
     }
 
     fun getCreditCount(card: CyberpunkCredit): Int {
@@ -54,7 +54,7 @@ class GenerateCards : ApplicationAdapter() {
         card.updateGraphic()
         card.draw()
         Draw.batch.end()
-        screenshot(card, getBackCount(card))
+        screenshot(card, getCyberpunkCount(card))
 
         val percent = (index + 1) * 100f / cards.size
         println("%.1f%% complete - %s".format(percent, card.name))

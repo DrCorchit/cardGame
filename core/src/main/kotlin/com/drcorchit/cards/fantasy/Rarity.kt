@@ -5,14 +5,12 @@ import com.drcorchit.cards.graphics.Textures.asSprite
 import com.google.gson.JsonElement
 
 enum class Rarity {
-    Common, Rare, Legendary;
+    Common, Rare, Legendary, Mythical;
 
     val texture by lazy { Textures.initTexture("${name.lowercase()}.png") }
     val image by lazy { texture.asSprite() }
 
     companion object {
-        val shinyBorder by lazy { Textures.initTexture("leader.png").asSprite() }
-
         fun findRarity(tags: List<String>): Rarity {
             return tags.firstNotNullOfOrNull {
                 try {

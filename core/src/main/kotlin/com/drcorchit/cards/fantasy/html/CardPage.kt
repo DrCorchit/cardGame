@@ -8,7 +8,7 @@ import com.drcorchit.cards.utils.html.HtmlObject
 import com.drcorchit.cards.utils.html.Navigation
 import com.drcorchit.justice.utils.StringUtils.normalize
 import java.io.File
-import java.util.TreeMap
+import java.util.*
 
 class CardPage(val card: FantasyCard) :
     HtmlFile(card.name, null, File(generator.outputDir, "cards/${card.name.normalize()}.html")) {

@@ -7,7 +7,6 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.badlogic.gdx.graphics.g2d.TextureRegion
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter
-import com.drcorchit.cards.fantasy.FantasyCard
 import java.io.File
 
 object Fonts {
@@ -33,23 +32,26 @@ object Fonts {
         val quoteFont: Int
     )
 
-    val medFontSizes = FontSizes(96, 96, 40, 32)
-    val smFontSizes = FontSizes(72, 80, 26, 23)
-
-    val xsFontSizes = FontSizes(72, 80, 24, 22)
-    val fontSizes = smFontSizes
-
-    val numberFont = initFontSize("enchanted_land.ttf", fontSizes.numberFont)
-    val nameFont = initFontSize("enchanted_land.ttf", fontSizes.nameFont)
-
-    val numberFontXS = initFontSize("enchanted_land.ttf", 60)
+    val newFontSizes = FontSizes(72, 72, 28, 24)
+    val oldFontSizes = FontSizes(72, 80, 26, 23)
 
     val defaultFont = "lato"
-    val tagFont = initFontSize("$defaultFont.ttf", fontSizes.quoteFont)
-    val abilityFont = initFontSize("$defaultFont.ttf", fontSizes.abilityFont)
-    val keywordFont = initFontSizeAndStroke("$defaultFont.ttf", fontSizes.abilityFont, 1f, Color.WHITE)
-    val keywordHelpFont = initFontSize("$defaultFont.ttf", fontSizes.quoteFont)
-    val quoteFont = initFontSize("${defaultFont}_italic.ttf", fontSizes.quoteFont)
+
+    data class FantasyFonts(val size: FontSizes) {
+        val numberFont = initFontSize("enchanted_land.ttf", size.numberFont)
+        val nameFont = initFontSize("enchanted_land.ttf", size.nameFont)
+
+        val numberFontXS = initFontSize("enchanted_land.ttf", 60)
+
+        val tagFont = initFontSize("$defaultFont.ttf", size.quoteFont)
+        val abilityFont = initFontSize("$defaultFont.ttf", size.abilityFont)
+        val keywordFont = initFontSizeAndStroke("$defaultFont.ttf", size.abilityFont, 1f, Color.WHITE)
+        val keywordHelpFont = initFontSize("$defaultFont.ttf", size.quoteFont)
+        val quoteFont = initFontSize("${defaultFont}_italic.ttf", size.quoteFont)
+    }
+
+    val newFonts = FantasyFonts(newFontSizes)
+    val oldFonts = FantasyFonts(oldFontSizes)
 
     //Space card fonts
     val numberFont2 = initFontSizeAndStroke("conthrax.otf", 48)
@@ -69,16 +71,6 @@ object Fonts {
 
     init {
         numberFont2.addTexture(Textures.power, '\u0010')
-
-        //default is 34f
-        abilityFont.data.setLineHeight(32f)
-        //default is 29f
-        keywordHelpFont.data.setLineHeight(25f)
-
-        val tex1 = quoteFont.regions[0].texture
-        val tex2 = abilityFont.regions[0].texture
-        //Draw.saveTextureToFile("tex1.png", tex1)
-        //Draw.saveTextureToFile("tex2.png", tex2)
     }
 
     fun initFontSize(path: String, size: Int): BitmapFont {

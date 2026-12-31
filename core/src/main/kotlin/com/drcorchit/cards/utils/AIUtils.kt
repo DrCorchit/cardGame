@@ -1,6 +1,5 @@
 package com.drcorchit.cards.utils
 
-import com.drcorchit.cards.fantasy.City
 import com.drcorchit.cards.fantasy.FantasyCard
 import com.drcorchit.cards.fantasy.Race
 import com.drcorchit.cards.space.SpaceCard
@@ -155,7 +154,7 @@ object AIUtils {
             else -> ""
         }
 
-        val color = when (Random.Default.nextInt(10)) {
+        val color = when (Random.nextInt(10)) {
             0 -> "dark"
             1 -> "white"
             2 -> "red"
@@ -217,7 +216,7 @@ object AIUtils {
         file.parentFile.mkdirs()
         val base64 = image.b64Json().get()
         val bytes = Base64.decode(base64)
-        val png = ImageIO.read(ByteArrayInputStream(bytes));
+        val png = ImageIO.read(ByteArrayInputStream(bytes))
         ImageIO.write(png, "png", file)
     }
 

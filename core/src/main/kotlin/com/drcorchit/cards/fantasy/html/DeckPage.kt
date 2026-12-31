@@ -120,7 +120,7 @@ class DeckPage(
             val cards = cardsJson.entrySet().associate {
                 val card = Main.cardPages[it.key]
                     ?: throw NoSuchElementException("No card found with key: ${it.key}")
-                card.card to it.value.asInt
+                card.card as FantasyCard to it.value.asInt
             }
 
             val considerations = if (json.has("considerations")) {
@@ -128,7 +128,7 @@ class DeckPage(
                 consJson.entrySet().associate {
                     val card = Main.cardPages[it.key]
                         ?: throw NoSuchElementException("No card found with key: ${it.key}")
-                    card.card to it.value.asString
+                    card.card as FantasyCard to it.value.asString
                 }
             } else {
                 mapOf()

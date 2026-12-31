@@ -31,7 +31,6 @@ class CyberpunkCredit(override val name: String, val amount: Int, override val m
         return null
     }
 
-
     override val outputLocation =
         "resources/images/temporary/cyberpunk/credits/${name.normalize()}.png"
 

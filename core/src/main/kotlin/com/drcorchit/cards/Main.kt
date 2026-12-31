@@ -7,7 +7,6 @@ import com.badlogic.gdx.scenes.scene2d.Stage
 import com.drcorchit.cards.space.SpaceCard2LargeWindow.Companion.cardbacks
 import com.drcorchit.cards.space.SpaceCard2LargeWindow.Companion.disasters
 import com.drcorchit.cards.fantasy.*
-import com.drcorchit.cards.fantasy.FantasyCard.Companion.totalAbilityTextH
 import com.drcorchit.cards.fantasy.html.CardPage
 import com.drcorchit.cards.graphics.CardActor
 import com.drcorchit.cards.graphics.Draw
@@ -237,9 +236,8 @@ class Main : ApplicationAdapter() {
                 }
             }
 
-            val overlap = totalAbilityTextH - (it.keywordTextH + it.abilityTextH)
-            if (overlap < 0) {
-                println("Card has overlap: ${it.name} $overlap")
+            if (it.overlap < 0) {
+                println("Card has overlap: ${it.name} $it.overlap")
             }
         }
 

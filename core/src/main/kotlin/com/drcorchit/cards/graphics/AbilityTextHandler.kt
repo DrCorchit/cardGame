@@ -2,8 +2,8 @@ package com.drcorchit.cards.graphics
 
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.g2d.BitmapFont
+import com.drcorchit.cards.fantasy.FantasyCardV2
 import com.drcorchit.cards.fantasy.Keyword
-import com.drcorchit.cards.fantasy.FantasyCard
 import com.drcorchit.cards.graphics.Textures.asSprite
 import com.drcorchit.justice.utils.StringUtils.normalize
 import com.drcorchit.justice.utils.math.Compass
@@ -13,8 +13,8 @@ class AbilityTextHandler(
     val keywords: Map<String, Keyword>,
     val abilityColor: Color = defaultAbilityColor,
     val keywordColor: Color = defaultKeywordColor,
-    val abilityFont: BitmapFont = Fonts.abilityFont,
-    val keywordFont: BitmapFont = Fonts.keywordFont,
+    val abilityFont: BitmapFont = Fonts.newFonts.abilityFont,
+    val keywordFont: BitmapFont = Fonts.newFonts.keywordFont,
     val sequenceSpace: Float = 2f,
     val spaceWidth: Float = 7f,
     val lineHeight: Float = 32f
@@ -145,8 +145,8 @@ class AbilityTextHandler(
         val sequenceSplit = Regex("\\b")
         val wordSplit2 = Regex("(?= )")
 
-        val defaultAbilityColor = FantasyCard.textColor
-        val defaultKeywordColor = FantasyCard.keywordColor
+        val defaultAbilityColor = Color.valueOf("#603000ff")
+        val defaultKeywordColor = Color.valueOf("#502800ff")
 
         val airSpr = Textures.air.asSprite()
         val darkSpr = Textures.dark.asSprite()

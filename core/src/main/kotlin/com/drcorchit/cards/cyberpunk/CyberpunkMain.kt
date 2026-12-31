@@ -14,11 +14,7 @@ class CyberpunkMain : ApplicationAdapter() {
         val cyberpunkCards by lazy { CyberpunkCards.baseSetv2.cards }
         val cyberpunkCredits by lazy { CyberpunkCredit.credits2 }
         val cyberpunkBacks by lazy { CyberpunkBack.backs }
-        val cards by lazy { cyberpunkBacks }
-
-        fun getCount(card: CyberpunkCard): Int {
-            return if (card.cost == 100) 2 else 1
-        }
+        val cards by lazy { cyberpunkCards }
 
         fun getCreditCount(card: CyberpunkCredit): Int {
             return if (card.amount <= 300) 8 * 2 else 8 * 1
@@ -80,5 +76,11 @@ class CyberpunkMain : ApplicationAdapter() {
         }
         //val statsStr = stats.entries.joinToString("\n") { "${it.key}: ${it.value}" }
         //println("Stats count: \n$statsStr")
+
+        val count = cards.sumOf { it.count }
+        println("Unique outfits: ${cards.size} Total outfit count: $count")
+
+        cards.groupBy { it.cost }.entries.forEach { entry -> println("$${entry.key}: ${entry.value.sumOf { it.count }}") }
+
     }
 }

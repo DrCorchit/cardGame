@@ -17,6 +17,7 @@ class CyberpunkCard(
     override val name: String,
     val category: Category,
     val cost: Int,
+    val count: Int,
     val rizz: Int,
     val chic: Int,
     val glam: Int,

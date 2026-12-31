@@ -1,13 +1,11 @@
 package com.drcorchit.cards.fantasy
 
 import com.drcorchit.cards.Main
-import com.drcorchit.cards.fantasy.html.CardPage
 import com.drcorchit.cards.utils.Utils.replaceQuotes
 import com.drcorchit.cards.utils.html.HasProperties
-import com.drcorchit.justice.utils.StringUtils.normalize
 import java.io.File
 
-class FantasyCards(path: String, var imageRoot: String = "resources/images/fantasy_cards/cards/ChatGPT/Realistic/") {
+class FantasyCards(path: String) {
 
     val cards = readFrom(path)
 
@@ -60,7 +58,7 @@ class FantasyCards(path: String, var imageRoot: String = "resources/images/fanta
                     }
                     ?: mapOf()
 
-                return FantasyCard(name, power, cost, armor, tags, abilities, quote, extraCards)
+                return FantasyCardV2(name, power, cost, armor, tags, abilities, quote, extraCards)
             } catch (e: Exception) {
                 println("Error parsing line: $str")
                 e.printStackTrace()
@@ -72,7 +70,7 @@ class FantasyCards(path: String, var imageRoot: String = "resources/images/fanta
         val expac1 by lazy { FantasyCards("assets/txt/fantasy_cards/expac_1") }
         val tokens by lazy { FantasyCards("assets/txt/fantasy_cards/tokens") }
 
-        val baseSet2 by lazy { FantasyCards("assets/txt/fantasy_cards_2/base_set", "resources/images/fantasy_cards_2") }
+        val baseSet2 by lazy { FantasyCards("assets/txt/fantasy_cards_2/base_set") }
 
         @JvmStatic
         fun readFrom(filename: String): List<FantasyCard> {

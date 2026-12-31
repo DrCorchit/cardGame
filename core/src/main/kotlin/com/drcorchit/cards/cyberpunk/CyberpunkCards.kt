@@ -10,11 +10,12 @@ class CyberpunkCards(path: String) {
         val nameRegex = "(?<name>.+)"
         val categoryRegex = "(?<category>\\w+)"
         val costRegex = "(?<cost>\\d+)"
+        val countRegex = "(?<count>\\d+)"
         val statsRegex = "(?<rizz>\\d)(?<chic>\\d)(?<glam>\\d)(?<pizzazz>\\d)"
         val effectRegex = "(?<effect>.+)"
 
         val regex =
-            Regex("$nameRegex: $categoryRegex $costRegex\\$ $statsRegex( \\| $effectRegex)?")
+            Regex("$nameRegex: $categoryRegex $costRegex\\$ ${countRegex}x $statsRegex( \\| $effectRegex)?")
 
         @JvmStatic
         fun parse(str: String): CyberpunkCard? {
@@ -27,13 +28,14 @@ class CyberpunkCards(path: String) {
                 val name = match["name"]!!.value.replaceQuotes()
                 val category = match["category"]!!.value.let { Category.valueOf(it) }
                 val cost = match["cost"]!!.value.toInt()
+                val count = match["count"]!!.value.toInt()
                 val rizz = match["rizz"]!!.value.toInt()
                 val chic = match["chic"]!!.value.toInt()
                 val glam = match["glam"]!!.value.toInt()
                 val pizzazz = match["pizzazz"]!!.value.toInt()
                 val effect = match["effect"]?.value
 
-                return CyberpunkCard(name, category, cost, rizz, chic, glam, pizzazz, effect)
+                return CyberpunkCard(name, category, cost, count, rizz, chic, glam, pizzazz, effect)
             } catch (e: Exception) {
                 println("Error parsing line: $str")
                 e.printStackTrace()
