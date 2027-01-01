@@ -35,10 +35,6 @@ class GenerateCards : ApplicationAdapter() {
         return CyberpunkMain.getCreditCount(card)
     }
 
-    fun getBackCount(card: Drawable): Int {
-        return 1
-    }
-
     override fun create() {
         //Load the batch
         Draw.batch
@@ -67,7 +63,7 @@ class GenerateCards : ApplicationAdapter() {
 
     fun screenshot(card: Drawable, count: Int) {
         val pixmap = Pixmap.createFromFrameBuffer(0, 0, Gdx.graphics.width, Gdx.graphics.height)
-        for (i in 0..<count) {
+        for (i in 1..count) {
             val path = "${card.outputLocation}_$i.png"
             val file = FileHandle(path)
             PixmapIO.writePNG(file, pixmap, Deflater.DEFAULT_COMPRESSION, true)

@@ -22,12 +22,12 @@ class CyberpunkBack(override val name: String, val sprite: AnimatedSprite) : Dra
     }
 
     override val outputLocation =
-        "resources/images/temporary/cyberpunk/backs/${name.normalize()}.png"
+        "resources/images/temporary/cyberpunk/backs/${name.normalize()}"
 
     override val multiplicity = 1
 
     companion object {
-        val creditBack = CyberpunkBack("credit_back", Textures.ccBack.asSprite())
+        val creditBack = CyberpunkBack("credit_back", Textures.ccFront.asSprite())
         val outfitBack = CyberpunkBack("outfit_back", Textures.outfitBack.asSprite())
 
         val backs = listOf(creditBack, outfitBack)
